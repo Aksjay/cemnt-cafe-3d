@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contact &amp; Bookings — CEMNT | BNR Hills, Hyderabad</title>
+  <meta name="description" content="Get in touch with CEMNT BNR Hills for rooftop bookings, meeting room inquiries, events, pop-ups, and general questions.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="site-header" aria-label="Main navigation">
+    <div class="container nav-bar">
+      <a href="index.html" class="nav-brand"><img src="assets/images/wordmark-white.png" alt="CEMNT"></a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="menu.html">Menu</a>
+        <a href="about.html">Story</a>
+        <a href="events.html">Events</a>
+        <a href="visit.html">Visit</a>
+        <a href="contact.html" class="is-active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://wa.me/918019047383" target="_blank" rel="noopener" class="nav-cta">WhatsApp</a>
+        <button type="button" class="nav-burger" data-open-nav aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" data-close-nav></div>
+    <div class="mobile-drawer__panel">
+      <div>
+        <div class="mobile-drawer__top">
+          <img src="assets/images/wordmark-white.png" alt="CEMNT">
+          <button type="button" class="mobile-drawer__close" data-close-nav aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="mobile-drawer__nav">
+          <a href="index.html">Home <span>01</span></a>
+          <a href="menu.html">Menu <span>02</span></a>
+          <a href="about.html">Story <span>03</span></a>
+          <a href="events.html">Events <span>04</span></a>
+          <a href="visit.html">Visit <span>05</span></a>
+          <a href="contact.html">Contact <span>06</span></a>
+        </nav>
+      </div>
+      <div class="mobile-drawer__foot">
+        <p>Plot No. 59, Road No. 51, BNR Hills, Hyderabad</p>
+        <p>Mon–Sun · 8:00 AM – 12:00 AM</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="location-strip">
+    <div class="container location-strip__inner">
+      <div class="location-strip__left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>Quick Response</strong> · Direct WhatsApp &amp; Email Inquiries</span>
+      </div>
+      <div class="location-strip__links">
+        <a href="tel:+918019047383">+91 80190 47383</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--light">Get in Touch</span>
+        <h1>Talk to CEMNT.</h1>
+        <p>Book the rooftop for a small group, reserve the meeting setup, pitch a pop-up or live music night, or just say hello.</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="split-grid">
+          <div class="form-card">
+            <span class="eyebrow">Inquiry Form</span>
+            <h2 class="display-title" style="font-size:1.7rem;margin:0.5rem 0 1.5rem;">Send a Message</h2>
+            <form id="inquiryForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="inqName">Full Name *</label>
+                  <input type="text" id="inqName" required placeholder="Your name">
+                </div>
+                <div class="field">
+                  <label for="inqPhone">Phone Number *</label>
+                  <input type="tel" id="inqPhone" required placeholder="+91 98XXX XXXXX">
+                </div>
+                <div class="field">
+                  <label for="inqEmail">Email (Optional)</label>
+                  <input type="email" id="inqEmail" placeholder="you@example.com">
+                </div>
+                <div class="field">
+                  <label for="inqDate">Preferred Date</label>
+                  <input type="date" id="inqDate">
+                </div>
+                <div class="field field--full">
+                  <label for="inquiryType">Inquiry Type</label>
+                  <select id="inquiryType">
+                    <option>General Inquiry</option>
+                    <option>Rooftop Table Booking</option>
+                    <option>Meeting / Presentation Setup</option>
+                    <option>Private Event / Pop-Up</option>
+                    <option>Collaborations &amp; Media</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="inqMessage">Message / Group Size *</label>
+                  <textarea id="inqMessage" required placeholder="Tell us what you're planning, expected group size, or preferred time..."></textarea>
+                </div>
+                <div class="field field--full">
+                  <button type="submit" class="btn btn--cobalt btn--pill" style="width:fit-content;">
+                    Send via WhatsApp
+                    <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                  <p style="font-size:0.78rem;color:var(--slate);margin-top:0.35rem;">100% instant &amp; free — prepares your message in WhatsApp to <strong>+91 80190 47383</strong> (with an email fallback).</p>
+                </div>
+              </div>
+              <div class="form-status" id="formStatus" role="status"></div>
+            </form>
+          </div>
+
+          <div class="info-panel">
+            <span class="eyebrow">Direct Lines</span>
+            <h2 class="display-title" style="font-size:1.55rem;">BNR Hills Desk</h2>
+            <div class="info-row">
+              <small>Phone / WhatsApp</small>
+              <p><a href="tel:+918019047383"><strong>+91 80190 47383</strong></a></p>
+            </div>
+            <div class="info-row">
+              <small>Email</small>
+              <p><a href="mailto:hello@cemntcafe.in">hello@cemntcafe.in</a></p>
+            </div>
+            <div class="info-row">
+              <small>Address</small>
+              <p>Plot No. 59, Road No. 51, BNR Hills, Hyderabad, Telangana 500081</p>
+            </div>
+            <div class="info-row">
+              <small>Hours</small>
+              <p>Mon – Sun · 8:00 AM – 12:00 AM</p>
+            </div>
+            <div class="info-row">
+              <small>Instagram</small>
+              <p>
+                <a href="https://www.instagram.com/cemnt.daily/?hl=en" target="_blank" rel="noopener">@cemnt.daily</a><br>
+                <a href="https://www.instagram.com/drinksbycemnt/" target="_blank" rel="noopener">@drinksbycemnt</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="assets/images/logo-cobalt.png" alt="CEMNT"></a>
+          <p>Coffee, matcha, and functional brews in the middle of the concrete chaos. BNR Hills, Hyderabad.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu Showcase</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="events.html">Events &amp; Drops</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="visit.html">Visit &amp; Directions</a></li>
+            <li><a href="contact.html">Contact / Bookings</a></li>
+            <li><a href="https://www.instagram.com/cemnt.daily/?hl=en" target="_blank" rel="noopener">Instagram (@cemnt.daily)</a></li>
+            <li><a href="https://www.instagram.com/drinksbycemnt/" target="_blank" rel="noopener">Drinks (@drinksbycemnt)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>BNR Hills</h4>
+          <ul>
+            <li>Plot No. 59, Road No. 51<br>BNR Hills, Hyderabad 500081</li>
+            <li>Mon–Sun · 8:00 AM – 12:00 AM</li>
+            <li><a href="tel:+918019047383">+91 80190 47383</a></li>
+            <li><a href="mailto:hello@cemntcafe.in">hello@cemntcafe.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CEMNT. All rights reserved.</span>
+        <span>Preview concept · Menu items &amp; pricing indicative</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="top-pill" id="topPill" aria-label="Scroll to top">Top ↑</button>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

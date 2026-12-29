@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Events &amp; Seasonal Drops — CEMNT</title>
+  <meta name="description" content="Live music nights, community pop-ups, and seasonal menu drops at CEMNT, BNR Hills, Hyderabad.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="site-header" aria-label="Main navigation">
+    <div class="container nav-bar">
+      <a href="index.html" class="nav-brand"><img src="assets/images/wordmark-white.png" alt="CEMNT"></a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="menu.html">Menu</a>
+        <a href="about.html">Story</a>
+        <a href="events.html" class="is-active">Events</a>
+        <a href="visit.html">Visit</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="contact.html?inquiry=event" class="nav-cta">Host Event</a>
+        <button type="button" class="nav-burger" data-open-nav aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__backdrop" data-close-nav></div>
+    <div class="mobile-drawer__panel">
+      <div>
+        <div class="mobile-drawer__top">
+          <img src="assets/images/wordmark-white.png" alt="CEMNT">
+          <button type="button" class="mobile-drawer__close" data-close-nav aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="mobile-drawer__nav">
+          <a href="index.html">Home <span>01</span></a>
+          <a href="menu.html">Menu <span>02</span></a>
+          <a href="about.html">Story <span>03</span></a>
+          <a href="events.html">Events <span>04</span></a>
+          <a href="visit.html">Visit <span>05</span></a>
+          <a href="contact.html">Contact <span>06</span></a>
+        </nav>
+      </div>
+      <div class="mobile-drawer__foot">
+        <p>Plot No. 59, Road No. 51, BNR Hills, Hyderabad</p>
+        <p>Mon–Sun · 8:00 AM – 12:00 AM</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="location-strip">
+    <div class="container location-strip__inner">
+      <div class="location-strip__left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>CEMNT Culture</strong> · Live Music, Pop-Ups &amp; Limited Drops</span>
+      </div>
+      <div class="location-strip__links">
+        <a href="https://www.instagram.com/cemnt.daily/?hl=en" target="_blank" rel="noopener">@cemnt.daily ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <span class="eyebrow eyebrow--light">Events &amp; Culture</span>
+        <h1>Sound, Pours<br>&amp; Community.</h1>
+        <p>Past highlights, seasonal menu drops, and how to bring your own listening night, workshop, or pop-up to CEMNT BNR Hills.</p>
+      </div>
+    </section>
+
+    <div class="menu-toolbar">
+      <div class="container menu-toolbar__inner">
+        <div class="cat-tabs" role="tablist" aria-label="Event categories">
+          <button type="button" class="cat-tab is-active" data-event-cat="all">All</button>
+          <button type="button" class="cat-tab" data-event-cat="music">Live Music</button>
+          <button type="button" class="cat-tab" data-event-cat="seasonal">Seasonal Drops</button>
+          <button type="button" class="cat-tab" data-event-cat="community">Host With Us</button>
+        </div>
+        <a href="contact.html?inquiry=event" class="btn btn--cobalt btn--pill" style="padding:0.58rem 1.25rem;">Pitch an Event</a>
+      </div>
+    </div>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-pad section-pad--cement">
+      <div class="container" style="text-align:center;max-width:680px;">
+        <span class="eyebrow">Collaborations</span>
+        <h2 class="display-title" style="font-size:clamp(1.8rem,3.5vw,2.75rem);margin-top:0.6rem;">Want to Host in the Concrete Room?</h2>
+        <p style="color:var(--slate);margin-top:0.85rem;">From intimate founder sessions and design showcases to vinyl sets and brand pop-ups—reach out with your date and idea.</p>
+        <div class="btn-row" style="justify-content:center;margin-top:1.75rem;">
+          <a href="contact.html?inquiry=event" class="btn btn--cobalt btn--pill">Send Event Inquiry</a>
+          <a href="https://wa.me/918019047383?text=Hi%20CEMNT%2C%20I%27d%20love%20to%20discuss%20hosting%20an%20event%20or%20pop-up." target="_blank" rel="noopener" class="btn btn--outline-ink btn--pill">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="assets/images/logo-cobalt.png" alt="CEMNT"></a>
+          <p>Coffee, matcha, and functional brews in the middle of the concrete chaos. BNR Hills, Hyderabad.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu Showcase</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="events.html">Events &amp; Drops</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="visit.html">Visit &amp; Directions</a></li>
+            <li><a href="contact.html">Contact / Bookings</a></li>
+            <li><a href="https://www.instagram.com/cemnt.daily/?hl=en" target="_blank" rel="noopener">Instagram (@cemnt.daily)</a></li>
+            <li><a href="https://www.instagram.com/drinksbycemnt/" target="_blank" rel="noopener">Drinks (@drinksbycemnt)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>BNR Hills</h4>
+          <ul>
+            <li>Plot No. 59, Road No. 51<br>BNR Hills, Hyderabad 500081</li>
+            <li>Mon–Sun · 8:00 AM – 12:00 AM</li>
+            <li><a href="tel:+918019047383">+91 80190 47383</a></li>
+            <li><a href="mailto:hello@cemntcafe.in">hello@cemntcafe.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CEMNT. All rights reserved.</span>
+        <span>Preview concept · Menu items &amp; pricing indicative</span>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="top-pill" id="topPill" aria-label="Scroll to top">Top ↑</button>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
