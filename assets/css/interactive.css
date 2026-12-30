@@ -207,7 +207,7 @@ html[data-theme="night"] .theme-toggle__dot {
   opacity: 0.88;
 }
 
-/* --- CONTINUOUS OPPOSITE-DIRECTION KINETIC TYPOGRAPHY (Pure GPU 120Hz) --- */
+/* --- CONTINUOUS OPPOSITE-DIRECTION KINETIC TYPOGRAPHY (Exact marquee engine, GPU 120Hz) --- */
 .kinetic-band {
   padding-block: clamp(3rem, 6vw, 5.25rem);
   background: var(--bg-plaster);
@@ -215,13 +215,14 @@ html[data-theme="night"] .theme-toggle__dot {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.25rem, 0.8vw, 0.65rem);
+  gap: clamp(0.35rem, 0.9vw, 0.75rem);
   user-select: none;
 }
 .kinetic-row {
   display: flex;
-  width: max-content;
+  width: 100%;
   overflow: hidden;
+  flex-wrap: nowrap;
 }
 .kinetic-track {
   display: flex;
@@ -229,16 +230,15 @@ html[data-theme="night"] .theme-toggle__dot {
   flex-shrink: 0;
   gap: clamp(1.5rem, 3vw, 2.75rem);
   padding-right: clamp(1.5rem, 3vw, 2.75rem);
-  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
 }
 .kinetic-row--left .kinetic-track {
-  animation: kinetic-left 34s linear infinite;
+  animation: kinetic-left 22s linear infinite !important;
 }
 .kinetic-row--right .kinetic-track {
-  animation: kinetic-right 38s linear infinite;
-}
-.kinetic-band:hover .kinetic-track {
-  animation-play-state: paused;
+  animation: kinetic-right 24s linear infinite !important;
 }
 @keyframes kinetic-left {
   0% { transform: translate3d(0, 0, 0); }
@@ -247,6 +247,9 @@ html[data-theme="night"] .theme-toggle__dot {
 @keyframes kinetic-right {
   0% { transform: translate3d(-100%, 0, 0); }
   100% { transform: translate3d(0, 0, 0); }
+}
+.marquee__track {
+  animation: marquee-scroll 24s linear infinite !important;
 }
 .kinetic-text {
   font-family: var(--font-display);
@@ -985,10 +988,10 @@ html[data-theme="night"] .kinetic-text--stroke {
 
 @media (max-width: 580px) {
   .kinetic-row--left .kinetic-track {
-    animation-duration: 24s;
+    animation-duration: 16s !important;
   }
   .kinetic-row--right .kinetic-track {
-    animation-duration: 27s;
+    animation-duration: 18s !important;
   }
   .hero__top-right {
     gap: 0.55rem;
