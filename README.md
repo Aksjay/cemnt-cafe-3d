@@ -1,6 +1,6 @@
 # CEMNT — Interactive Motion Edition
 
-Agency-grade editorial & interactive edition of the **CEMNT** café website (BNR Hills, Hyderabad), powered by **real high-res photography**, **Lenis smooth scroll**, **GSAP ScrollTrigger**, tactile 2.5D depth, and **$0/month static hosting** — zero low-res CGI.
+Agency-grade editorial & interactive edition of the **CEMNT** café website (BNR Hills, Hyderabad), powered by **optimized real high-res photography (74% smaller progressive JPEGs)**, **zero-dependency 120Hz GPU motion**, tactile 2.5D depth, and **$0/month static hosting** — zero low-res CGI and zero lag.
 
 ## Both Editions Side-by-Side
 - **Interactive Edition (this repo):**
@@ -12,7 +12,7 @@ Agency-grade editorial & interactive edition of the **CEMNT** café website (BNR
 
 ## Highlights Built Into This Edition
 1. **Day ↔ Night Architectural Theme Switch (`08:00 Day` / `23:00 Night`)** — Transforms the entire site between sunlit plaster concrete and moody brutalist midnight cobalt across every page (`localStorage` persisted).
-2. **Cinema Preloader Curtain & Scroll Choreography** — Fast session-once cobalt curtain wipe, **Lenis** smooth inertia scroll, **GSAP ScrollTrigger** parallax, and scroll-scrubbed kinetic typography.
+2. **Ultra-Smooth GPU Curtain & Native Scroll Parallax** — Fast session-once cobalt curtain wipe, pure native compositor scrolling (zero wheel hijacking), `requestAnimationFrame` `translate3d` parallax, and opposing kinetic typography.
 3. **Interactive Architectural Hotspot Tour** (`index.html#tour`) — Real-photo zone switcher (`Brew Bar`, `Blue Spiral`, `Rooftop & Focus`, `After Dark`) with pulsing cobalt coordinate pins.
 4. **Interactive "Find Your Pour" Drink Lab** (`index.html#drink-lab`) — 3-tap matchmaker recommending exact CEMNT drinks with animated flavor profile bars & WhatsApp share.
 5. **Hover-Reveal Editorial Menu** (`menu.html`) — Real-photo spotlight preview alongside full filtering, search, and Quick-View drawer.

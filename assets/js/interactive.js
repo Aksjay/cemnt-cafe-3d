@@ -1,6 +1,8 @@
 /* ==========================================================================
-   CEMNT INTERACTIVE EDITION — Cinema Motion, Theme Switch, Drink Lab & Tour
-   Uses real high-res photography + Lenis + GSAP ScrollTrigger (graceful fallback)
+   CEMNT INTERACTIVE EDITION — Ultra-Smooth 120Hz GPU Motion Engine
+   - Zero wheel hijacking (native compositor scrolling = instant butter feel)
+   - Zero continuous SVG filters or full-screen blur repaints
+   - GPU transform-only rAF parallax, sleeping cursor loop, rAF-throttled tilt
    ========================================================================== */
 
 (function () {
@@ -34,7 +36,7 @@
   syncThemeButtons();
 
   /* ------------------------------------------------------------------------
-     2. CINEMA PRELOADER CURTAIN (Plays once per session, ultra-fast)
+     2. ULTRA-FAST CSS GPU CURTAIN INTRO (No GSAP needed, plays once/session)
      ------------------------------------------------------------------------ */
   const curtain = document.getElementById('cemntCurtain');
   if (curtain) {
@@ -42,98 +44,86 @@
       curtain.classList.add('is-hidden');
     } else {
       sessionStorage.setItem('cemnt-intro-played', '1');
-      if (window.gsap) {
-        const tl = window.gsap.timeline({
-          onComplete: () => curtain.classList.add('is-hidden')
-        });
-        tl.to(curtain.querySelector('.curtain__logo'), { opacity: 1, y: 0, duration: 0.42, ease: 'power3.out' })
-          .to(curtain.querySelector('.curtain__bar span'), { scaleX: 1, duration: 0.55, ease: 'power2.inOut' }, '-=0.18')
-          .to(curtain, { scaleY: 0, duration: 0.62, ease: 'power4.inOut' }, '+=0.08');
-      } else {
-        setTimeout(() => curtain.classList.add('is-hidden'), 650);
-      }
+      requestAnimationFrame(() => curtain.classList.add('is-ready'));
+      setTimeout(() => curtain.classList.add('is-leaving'), 520);
+      setTimeout(() => curtain.classList.add('is-hidden'), 1150);
     }
   }
 
   /* ------------------------------------------------------------------------
-     3. LENIS SMOOTH INERTIA SCROLL + GSAP SCROLLTRIGGER CHOREOGRAPHY
+     3. SILKY 120HZ NATIVE-SCROLL GPU PARALLAX (Zero wheel lag, zero reflow!)
      ------------------------------------------------------------------------ */
-  if (!REDUCED && window.Lenis) {
-    const lenis = new window.Lenis({
-      duration: 1.08,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      smoothTouch: false
-    });
-    if (window.gsap && window.ScrollTrigger) {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      lenis.on('scroll', window.ScrollTrigger.update);
-      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
-  }
-
-  if (!REDUCED && window.gsap && window.ScrollTrigger) {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-
-    // Subtle hero parallax & ambient word drift
+  if (!REDUCED) {
     const heroWord = document.querySelector('.hero__ambient-word');
-    if (heroWord) {
-      window.gsap.to(heroWord, {
-        yPercent: -24,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-      });
-    }
-    const heroLogo = document.querySelector('.hero__center');
-    if (heroLogo) {
-      window.gsap.to(heroLogo, {
-        yPercent: 22,
-        opacity: 0.25,
-        ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-      });
-    }
+    const heroCenter = document.querySelector('.hero__center');
+    const heroSection = document.querySelector('.hero');
+    const kineticBand = document.querySelector('.kinetic-band');
+    const kineticRows = Array.from(document.querySelectorAll('[data-kinetic]')).map(el => ({
+      el,
+      dir: Number(el.dataset.kinetic || 1)
+    }));
+    const parallaxImgs = Array.from(document.querySelectorAll('.about-split__media img, .closing-banner__bg')).map(img => ({
+      img,
+      wrap: img.parentElement
+    }));
 
-    // Scroll-scrubbed kinetic typography lines
-    document.querySelectorAll('[data-kinetic]').forEach((row) => {
-      const dir = Number(row.dataset.kinetic || 1);
-      window.gsap.fromTo(
-        row,
-        { xPercent: dir > 0 ? -8 : 2 },
-        {
-          xPercent: dir > 0 ? 4 : -10,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.kinetic-band',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.6
+    let scrollTicking = false;
+    function updateScrollEffects() {
+      scrollTicking = false;
+      const y = window.scrollY;
+      const vh = window.innerHeight || 800;
+
+      // Hero gentle depth fade & drift (only while hero is near viewport)
+      if (heroSection && y < vh * 1.15) {
+        const p = Math.min(1, y / vh);
+        if (heroWord) heroWord.style.transform = `translate3d(-50%, ${(-p * 64).toFixed(1)}px, 0)`;
+        if (heroCenter) {
+          heroCenter.style.transform = `translate3d(0, ${(p * 56).toFixed(1)}px, 0)`;
+          heroCenter.style.opacity = String(Math.max(0.18, 1 - p * 0.85));
+        }
+      }
+
+      // Kinetic opposing typography lines (pure translate3d — zero repaint)
+      if (kineticBand && kineticRows.length) {
+        const r = kineticBand.getBoundingClientRect();
+        if (r.bottom > -60 && r.top < vh + 60) {
+          const p = (vh - r.top) / (vh + r.height); // 0 -> 1
+          for (const row of kineticRows) {
+            const x = row.dir > 0 ? (-6 + p * 12) : (2 - p * 12);
+            row.el.style.transform = `translate3d(${x.toFixed(2)}%, 0, 0)`;
           }
         }
-      );
-    });
+      }
 
-    // Subtle image parallax on About split & closing banner
-    document.querySelectorAll('.about-split__media img, .closing-banner__bg').forEach((img) => {
-      window.gsap.fromTo(
-        img,
-        { scale: 1.1, yPercent: -5 },
-        {
-          scale: 1.0,
-          yPercent: 5,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: img.parentElement,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
-          }
+      // Gentle vertical parallax inside About split & Closing banner
+      for (const item of parallaxImgs) {
+        const r = item.wrap.getBoundingClientRect();
+        if (r.bottom > -80 && r.top < vh + 80) {
+          const p = (vh - r.top) / (vh + r.height) - 0.5;
+          item.img.style.transform = `translate3d(0, ${(p * 42).toFixed(1)}px, 0) scale(1.08)`;
         }
-      );
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    }, { passive: true });
+    updateScrollEffects();
+
+    // Smooth anchor scrolling only when user clicks an in-page #link
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id.length < 2) return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     });
   }
 
@@ -242,7 +232,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. INTERACTIVE "FIND YOUR POUR" DRINK LAB (Real Photography Matchmaker)
+     5. INTERACTIVE "FIND YOUR POUR" DRINK LAB
      ------------------------------------------------------------------------ */
   const labResult = document.getElementById('labResult');
   if (labResult) {
@@ -306,7 +296,6 @@
       if (state.boost === 'functional') {
         return state.vibe === 'reset' ? MATCHES.tartine : state.vibe === 'sweet' ? MATCHES.strawberry : MATCHES.croissant;
       }
-      // coffee
       if (state.vibe === 'sweet' || state.vibe === 'night') return MATCHES.vietnamese;
       if (state.temp === 'hot') return MATCHES.croissant;
       return state.vibe === 'focus' ? MATCHES.coldbrew : MATCHES.vietnamese;
@@ -336,7 +325,7 @@
           wa.href = `https://wa.me/918019047383?text=${encodeURIComponent(`Hi CEMNT! My Drink Lab match is "${m.name}" (${m.price}).`)}`;
         }
         labResult.classList.remove('is-updating');
-      }, 140);
+      }, 120);
     }
 
     document.querySelectorAll('[data-lab]').forEach(btn => {
@@ -352,28 +341,43 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 2.5D REAL-PHOTO PERSPECTIVE TILT & SPECULAR GLARE (Desktop fine pointer)
+     6. rAF-THROTTLED 2.5D TILT & GPU TRANSFORM SHEEN (Mouse only)
      ------------------------------------------------------------------------ */
   if (FINE_POINTER && !REDUCED) {
     document.querySelectorAll('[data-tilt]').forEach(card => {
-      if (!card.querySelector('.tilt-glare')) {
-        const glare = document.createElement('div');
+      let glare = card.querySelector('.tilt-glare');
+      if (!glare) {
+        glare = document.createElement('div');
         glare.className = 'tilt-glare';
         card.appendChild(glare);
       }
-      const glare = card.querySelector('.tilt-glare');
+
+      let rafId = null;
+      let latestE = null;
+
+      card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
       card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        const rotY = (px - 0.5) * 9;
-        const rotX = (0.5 - py) * 7;
-        card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.01,1.01,1.01)`;
-        if (glare) {
-          glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,0.28), transparent 60%)`;
-        }
+        if (e.pointerType !== 'mouse') return;
+        latestE = e;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          if (!latestE) return;
+          const r = card.getBoundingClientRect();
+          const px = (latestE.clientX - r.left) / r.width;
+          const py = (latestE.clientY - r.top) / r.height;
+          const rotY = (px - 0.5) * 7.5;
+          const rotX = (0.5 - py) * 6;
+          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.01,1.01,1.01)`;
+          const gx = (px - 0.5) * 50;
+          const gy = (py - 0.5) * 50;
+          glare.style.transform = `translate3d(${gx.toFixed(1)}%, ${gy.toFixed(1)}%, 0)`;
+        });
       });
       card.addEventListener('pointerleave', () => {
+        latestE = null;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        card.classList.remove('is-tilting');
         card.style.transform = '';
       });
     });
@@ -405,20 +409,18 @@
       const it = items[i];
       if (!it || !pImg) return;
       edList.querySelectorAll('.editorial-row').forEach((r, idx) => r.classList.toggle('is-preview', idx === i));
-      pImg.style.opacity = '0.45';
-      setTimeout(() => {
-        pImg.src = it.image;
-        pImg.alt = it.name;
-        pName.textContent = `${it.name} — ${it.price}`;
-        pDesc.textContent = it.description;
-        pNotes.textContent = it.notes;
-        pImg.style.opacity = '1';
-      }, 110);
+      pImg.src = it.image;
+      pImg.alt = it.name;
+      pName.textContent = `${it.name} — ${it.price}`;
+      pDesc.textContent = it.description;
+      pNotes.textContent = it.notes;
     }
 
     edList.querySelectorAll('.editorial-row').forEach(btn => {
       const idx = Number(btn.dataset.edIdx);
-      btn.addEventListener('pointerenter', () => preview(idx));
+      btn.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') preview(idx);
+      });
       btn.addEventListener('click', () => {
         const it = items[idx];
         const cardMatch = document.querySelector(`[data-item-id="${it.id}"]`);
@@ -444,7 +446,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. CUSTOM MAGNETIC CURSOR PILL (Desktop fine pointer only)
+     9. SLEEPING MAGNETIC CURSOR PILL (0% CPU when idle, mouse only)
      ------------------------------------------------------------------------ */
   if (FINE_POINTER && !REDUCED) {
     const cursor = document.createElement('div');
@@ -452,6 +454,19 @@
     document.body.appendChild(cursor);
 
     let cx = -100, cy = -100, tx = -100, ty = -100;
+    let raf = null;
+
+    function tick() {
+      cx += (tx - cx) * 0.24;
+      cy += (ty - cy) * 0.24;
+      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = null;
+      }
+    }
+
     document.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') {
         cursor.classList.remove('is-visible');
@@ -460,17 +475,10 @@
       tx = e.clientX;
       ty = e.clientY;
       cursor.classList.add('is-visible');
-    });
-    document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
 
-    function tick() {
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
-      cursor.style.left = `${cx}px`;
-      cursor.style.top = `${cy}px`;
-      requestAnimationFrame(tick);
-    }
-    tick();
+    document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
 
     document.addEventListener('pointerover', (e) => {
       if (e.pointerType !== 'mouse') return;
