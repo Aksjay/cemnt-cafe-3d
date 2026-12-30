@@ -207,7 +207,7 @@ html[data-theme="night"] .theme-toggle__dot {
   opacity: 0.88;
 }
 
-/* --- KINETIC TYPOGRAPHY STATEMENT BAND (Scroll-scrubbed parallax lines) --- */
+/* --- CONTINUOUS OPPOSITE-DIRECTION KINETIC TYPOGRAPHY (Pure GPU 120Hz) --- */
 .kinetic-band {
   padding-block: clamp(3rem, 6vw, 5.25rem);
   background: var(--bg-plaster);
@@ -215,15 +215,38 @@ html[data-theme="night"] .theme-toggle__dot {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.2rem, 0.7vw, 0.55rem);
+  gap: clamp(0.25rem, 0.8vw, 0.65rem);
   user-select: none;
 }
 .kinetic-row {
   display: flex;
+  width: max-content;
+  overflow: hidden;
+}
+.kinetic-track {
+  display: flex;
   align-items: center;
-  gap: 2rem;
-  white-space: nowrap;
+  flex-shrink: 0;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  padding-right: clamp(1.5rem, 3vw, 2.75rem);
   transform: translate3d(0, 0, 0);
+}
+.kinetic-row--left .kinetic-track {
+  animation: kinetic-left 34s linear infinite;
+}
+.kinetic-row--right .kinetic-track {
+  animation: kinetic-right 38s linear infinite;
+}
+.kinetic-band:hover .kinetic-track {
+  animation-play-state: paused;
+}
+@keyframes kinetic-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+@keyframes kinetic-right {
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 .kinetic-text {
   font-family: var(--font-display);
@@ -232,6 +255,7 @@ html[data-theme="night"] .theme-toggle__dot {
   letter-spacing: -0.03em;
   text-transform: uppercase;
   color: var(--ink);
+  white-space: nowrap;
 }
 .kinetic-text--stroke {
   color: transparent;
@@ -243,10 +267,78 @@ html[data-theme="night"] .kinetic-text--stroke {
 .kinetic-text--cobalt {
   color: var(--cobalt);
 }
-.kinetic-dot {
+.kinetic-dot,
+.marquee__star {
+  display: inline-block;
   font-family: var(--font-sub);
   font-size: clamp(1rem, 2.2vw, 1.8rem);
   color: var(--cobalt);
+  animation: star-spin 12s linear infinite;
+}
+.marquee__star {
+  font-size: 1.15em;
+}
+@keyframes star-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- ULTRA-SMOOTH GPU MICRO-ANIMATIONS (Laptop + Mobile) --- */
+.bento-grid .bento-card,
+.reel-grid .reel-card,
+.pillars-grid .pillar-card {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s var(--ease);
+}
+.bento-grid.reveal .bento-card,
+.reel-grid.reveal .reel-card,
+.pillars-grid.reveal .pillar-card {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+.bento-grid.reveal.is-in .bento-card,
+.reel-grid.reveal.is-in .reel-card,
+.pillars-grid.reveal.is-in .pillar-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.bento-grid.reveal.is-in .bento-card:nth-child(2),
+.reel-grid.reveal.is-in .reel-card:nth-child(2),
+.pillars-grid.reveal.is-in .pillar-card:nth-child(2) { transition-delay: 70ms; }
+.bento-grid.reveal.is-in .bento-card:nth-child(3),
+.reel-grid.reveal.is-in .reel-card:nth-child(3),
+.pillars-grid.reveal.is-in .pillar-card:nth-child(3) { transition-delay: 140ms; }
+.bento-grid.reveal.is-in .bento-card:nth-child(4),
+.reel-grid.reveal.is-in .reel-card:nth-child(4) { transition-delay: 200ms; }
+.bento-grid.reveal.is-in .bento-card:nth-child(5) { transition-delay: 250ms; }
+.bento-grid.reveal.is-in .bento-card:nth-child(6) { transition-delay: 300ms; }
+
+@keyframes soft-panel-in {
+  from { opacity: 0.25; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.is-anim-swap {
+  animation: soft-panel-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lab-opt,
+.tour-tab,
+.btn,
+.cat-tab {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+.lab-opt:active,
+.tour-tab:active,
+.btn:active,
+.cat-tab:active {
+  transform: scale(0.96);
+}
+.btn:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.tour-panel__body,
+.lab-result__body {
+  transition: opacity 0.25s var(--ease);
 }
 
 /* --- INTERACTIVE ARCHITECTURAL HOTSPOT TOUR (Real full-bleed photos + cobalt pins) --- */
@@ -892,6 +984,12 @@ html[data-theme="night"] .kinetic-text--stroke {
 }
 
 @media (max-width: 580px) {
+  .kinetic-row--left .kinetic-track {
+    animation-duration: 24s;
+  }
+  .kinetic-row--right .kinetic-track {
+    animation-duration: 27s;
+  }
   .hero__top-right {
     gap: 0.55rem;
   }

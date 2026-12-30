@@ -211,6 +211,12 @@
         ctaEl.href = z.ctaHref;
       }
       if (hintEl) hintEl.textContent = z.hints['1'];
+      const panelBody = document.querySelector('.tour-panel__body');
+      if (panelBody && !REDUCED) {
+        panelBody.classList.remove('is-anim-swap');
+        void panelBody.offsetWidth;
+        panelBody.classList.add('is-anim-swap');
+      }
       document.querySelectorAll('.hotspot').forEach(p => {
         p.classList.toggle('is-active', p.dataset.zone === key && p.dataset.pin === '1');
       });
@@ -224,7 +230,14 @@
         document.querySelectorAll(`.hotspot[data-zone="${pin.dataset.zone}"]`).forEach(p => {
           p.classList.toggle('is-active', p === pin);
         });
-        if (hintEl) hintEl.textContent = z.hints[pin.dataset.pin] || '';
+        if (hintEl) {
+          hintEl.textContent = z.hints[pin.dataset.pin] || '';
+          if (!REDUCED) {
+            hintEl.classList.remove('is-anim-swap');
+            void hintEl.offsetWidth;
+            hintEl.classList.add('is-anim-swap');
+          }
+        }
       });
     });
 
@@ -301,6 +314,7 @@
       return state.vibe === 'focus' ? MATCHES.coldbrew : MATCHES.vietnamese;
     }
 
+    const labBody = labResult.querySelector('.lab-result__body');
     function renderMatch() {
       const m = pickDrink();
       labResult.classList.add('is-updating');
@@ -325,6 +339,11 @@
           wa.href = `https://wa.me/918019047383?text=${encodeURIComponent(`Hi CEMNT! My Drink Lab match is "${m.name}" (${m.price}).`)}`;
         }
         labResult.classList.remove('is-updating');
+        if (labBody && !REDUCED) {
+          labBody.classList.remove('is-anim-swap');
+          void labBody.offsetWidth;
+          labBody.classList.add('is-anim-swap');
+        }
       }, 120);
     }
 
