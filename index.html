@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>CEMNT 3D — Coffee, Matcha &amp; Functional Brews | BNR Hills, Hyderabad</title>
-  <meta name="description" content="Interactive 3D edition of CEMNT in BNR Hills, Hyderabad—explore the cobalt spiral staircase, 3D drink viewer, and brutalist concrete monolith.">
+  <title>CEMNT — Interactive Edition | Coffee, Matcha &amp; Functional Brews</title>
+  <meta name="description" content="CEMNT is an elemental brutalist café in BNR Hills, Hyderabad. Explore our interactive hotspot tour, Day/Night lighting switch, Drink Lab matchmaker, and specialty menu.">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
-    }
-  }
-  </script>
+  <link rel="stylesheet" href="assets/css/interactive.css">
 </head>
 <body>
 
-  <!-- Reveal Sticky Navigation (hidden over full-bleed hero, slides in on scroll) -->
+  <!-- Fast Cobalt Preloader Curtain (once per session, 0.85s) -->
+  <div class="curtain" id="cemntCurtain" aria-hidden="true">
+    <img src="assets/images/logo-white.png" alt="CEMNT" class="curtain__logo">
+    <div class="curtain__bar"><span></span></div>
+    <span class="curtain__meta">BNR Hills · Hyderabad</span>
+  </div>
+
+  <!-- Reveal Sticky Navigation -->
   <header class="site-header site-header--reveal" aria-label="Main navigation">
     <div class="container nav-bar">
       <a href="index.html" class="nav-brand" aria-label="CEMNT Home">
@@ -35,6 +35,10 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch day or night atmosphere">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label">08:00 Day</span>
+        </button>
         <a href="contact.html?inquiry=space" class="nav-cta">Book Space</a>
         <button type="button" class="nav-burger" data-open-nav aria-label="Open menu">
           <span></span><span></span><span></span>
@@ -62,6 +66,10 @@
         </nav>
       </div>
       <div class="mobile-drawer__foot">
+        <button type="button" class="theme-toggle" data-theme-toggle style="width:fit-content;margin-bottom:0.75rem;">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label">08:00 Day</span>
+        </button>
         <p>Plot No. 59, Road No. 51, BNR Hills, Hyderabad</p>
         <p>Mon–Sun · 8:00 AM – 12:00 AM</p>
         <a href="https://wa.me/918019047383" target="_blank" rel="noopener" style="text-decoration:underline;">WhatsApp +91 80190 47383</a>
@@ -70,24 +78,31 @@
   </aside>
 
   <main>
-    <!-- 1. FULL-BLEED HERO SLIDER (Signature Roast-inspired uncluttered entrance) -->
+    <!-- 1. FULL-BLEED CINEMA HERO SLIDER -->
     <section class="hero" aria-label="CEMNT Hero">
       <div class="hero__slides">
         <div class="hero__slide is-active">
           <img src="assets/images/hero-1.jpg" alt="CEMNT brutalist concrete café interior with cobalt blue spiral staircase">
         </div>
         <div class="hero__slide">
-          <img src="assets/images/hero-2.jpg" alt="Specialty pour-over coffee and iced matcha on raw concrete counter">
+          <img src="assets/images/hero-2.jpg" alt="Sunlit concrete meeting room framed by cobalt steel windows">
         </div>
         <div class="hero__slide">
-          <img src="assets/images/hero-3.jpg" alt="CEMNT minimalist rooftop terrace at golden hour">
+          <img src="assets/images/hero-3.jpg" alt="Evening vinyl listening room bathed in cobalt architectural light">
         </div>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
+      <span class="hero__ambient-word" aria-hidden="true">CEMNT</span>
 
       <div class="hero__top">
-        <span class="hero__coord">BNR Hills · Hyderabad <span class="edition-badge" style="margin-left:0.5rem;">3D Edition</span></span>
-        <span>Open Daily · 8 AM – 12 AM</span>
+        <span class="hero__coord">BNR Hills · 17.4165° N</span>
+        <div class="hero__top-right">
+          <span class="hero__hours">Open Daily · 8 AM – 12 AM</span>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch day or night atmosphere">
+            <span class="theme-toggle__dot" aria-hidden="true"></span>
+            <span class="theme-toggle__label">08:00 Day</span>
+          </button>
+        </div>
       </div>
 
       <div class="hero__center">
@@ -101,14 +116,14 @@
       </div>
 
       <div class="hero__bottom">
-        <a href="visit.html" class="hero__side-link">
+        <a href="visit.html" class="hero__side-link" data-cursor="VISIT">
           Visit Us
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#explore" class="hero__scroll" aria-label="Scroll to explore">
+        <a href="#tour" class="hero__scroll" aria-label="Scroll to explore">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
-        <a href="menu.html" class="hero__side-link hero__side-link--right">
+        <a href="menu.html" class="hero__side-link hero__side-link--right" data-cursor="MENU">
           Explore Menu
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -139,45 +154,106 @@
       </div>
     </div>
 
-    <!-- 2B. INTERACTIVE 3D COBALT SPIRAL STAIRCASE (Signature 3D Centerpiece) -->
-    <section class="stage3d-section" id="staircase3d" aria-label="Interactive 3D Cobalt Spiral Staircase">
+    <!-- 3. SCROLL-SCRUBBED KINETIC TYPOGRAPHY STATEMENT -->
+    <section class="kinetic-band" aria-hidden="true">
+      <div class="kinetic-row" data-kinetic="1">
+        <span class="kinetic-text">Raw Concrete</span>
+        <span class="kinetic-dot">✱</span>
+        <span class="kinetic-text kinetic-text--stroke">BNR Hills</span>
+        <span class="kinetic-dot">✱</span>
+        <span class="kinetic-text">Raw Concrete</span>
+      </div>
+      <div class="kinetic-row" data-kinetic="-1">
+        <span class="kinetic-text kinetic-text--cobalt">Sharp Cobalt</span>
+        <span class="kinetic-dot">✱</span>
+        <span class="kinetic-text">Poured Daily</span>
+        <span class="kinetic-dot">✱</span>
+        <span class="kinetic-text kinetic-text--cobalt">Sharp Cobalt</span>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE ARCHITECTURAL HOTSPOT TOUR (Real Photos + Pulsing Pins) -->
+    <section class="tour-section" id="tour" aria-label="Interactive Space Tour">
       <div class="container">
-        <div class="stage3d-grid">
-          <div class="stage3d-frame" data-3d-scene="staircase" role="img" aria-label="Interactive 3D model of CEMNT's cobalt blue spiral staircase on raw concrete">
-            <span class="tag tag--cobalt stage3d-top-tag" style="background:var(--cobalt);color:var(--white);border-color:transparent;">01 / Interactive 3D Landmark</span>
-            <div class="stage3d-hud">
-              <span class="stage3d-pill">Drag to Orbit · Scroll to Tilt</span>
-              <button type="button" class="stage3d-pill stage3d-pill--btn" data-reset-stair>Reset View</button>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Step Inside</span>
+            <h2>Interactive Space Tour</h2>
+          </div>
+          <p>Switch zones across our BNR Hills space and tap the cobalt pins to inspect architecture, lighting, and seating.</p>
+        </div>
+
+        <div class="tour-tabs" role="tablist" aria-label="Cafe zones">
+          <button type="button" class="tour-tab is-active" data-tour-zone="bar"><span>01</span> Brew Bar</button>
+          <button type="button" class="tour-tab" data-tour-zone="spiral"><span>02</span> Blue Spiral</button>
+          <button type="button" class="tour-tab" data-tour-zone="rooftop"><span>03</span> Rooftop &amp; Focus</button>
+          <button type="button" class="tour-tab" data-tour-zone="night"><span>04</span> After Dark</button>
+        </div>
+
+        <div class="tour-stage">
+          <div class="tour-viewport">
+            <!-- Zone 1: Brew Bar -->
+            <div class="tour-slide is-active" data-zone="bar">
+              <img src="assets/images/hero-1.jpg" alt="CEMNT concrete brew bar and cobalt blue spiral staircase">
+              <button type="button" class="hotspot is-active" style="left:21%;top:62%;" data-zone="bar" data-pin="1" data-cursor="PIN 01" aria-label="Inspect espresso bar">1</button>
+              <button type="button" class="hotspot" style="left:70%;top:48%;" data-zone="bar" data-pin="2" data-cursor="PIN 02" aria-label="Inspect spiral staircase">2</button>
+              <div class="tour-caption">
+                <div><small>Zone 01 · Morning Light</small><strong>The Concrete Brew Bar</strong></div>
+              </div>
+            </div>
+
+            <!-- Zone 2: Blue Spiral -->
+            <div class="tour-slide" data-zone="spiral">
+              <img src="assets/images/about-interior.jpg" alt="Sculptural cobalt blue steel spiral staircase inside CEMNT">
+              <button type="button" class="hotspot" style="left:36%;top:42%;" data-zone="spiral" data-pin="1" data-cursor="PIN 01" aria-label="Inspect spiral steelwork">1</button>
+              <button type="button" class="hotspot" style="left:74%;top:36%;" data-zone="spiral" data-pin="2" data-cursor="PIN 02" aria-label="Inspect daylight windows">2</button>
+              <div class="tour-caption">
+                <div><small>Zone 02 · Landmark</small><strong>The Blue Spiral</strong></div>
+              </div>
+            </div>
+
+            <!-- Zone 3: Rooftop & Focus Room -->
+            <div class="tour-slide" data-zone="rooftop">
+              <img src="assets/images/bento-rooftop.jpg" alt="Minimalist concrete meeting table framed by blue steel windows">
+              <button type="button" class="hotspot" style="left:48%;top:60%;" data-zone="rooftop" data-pin="1" data-cursor="PIN 01" aria-label="Inspect meeting table">1</button>
+              <button type="button" class="hotspot" style="left:76%;top:34%;" data-zone="rooftop" data-pin="2" data-cursor="PIN 02" aria-label="Inspect blue steel windows">2</button>
+              <div class="tour-caption">
+                <div><small>Zone 03 · Work &amp; Host</small><strong>Rooftop &amp; Focus Room</strong></div>
+              </div>
+            </div>
+
+            <!-- Zone 4: After Dark -->
+            <div class="tour-slide" data-zone="night">
+              <img src="assets/images/bento-events.jpg" alt="Intimate vinyl DJ session inside CEMNT with cobalt wall lighting">
+              <button type="button" class="hotspot" style="left:50%;top:68%;" data-zone="night" data-pin="1" data-cursor="PIN 01" aria-label="Inspect concrete DJ booth">1</button>
+              <button type="button" class="hotspot" style="left:66%;top:34%;" data-zone="night" data-pin="2" data-cursor="PIN 02" aria-label="Inspect cobalt lighting">2</button>
+              <div class="tour-caption">
+                <div><small>Zone 04 · Vinyl &amp; Community</small><strong>After Dark Sessions</strong></div>
+              </div>
             </div>
           </div>
 
-          <div class="stage3d-panel">
-            <span class="eyebrow">Signature Architecture</span>
-            <h2>The Cobalt Spiral in 3D</h2>
-            <p>Drag to spin our sculptural blue steel staircase cutting through raw poured concrete—built in lightweight real-time WebGL so it stays buttery smooth on phones.</p>
-            <div class="stage3d-specs">
-              <div>
-                <small>Explore Drinks</small>
-                <span><a href="menu.html#drink3d" style="color:var(--cobalt);text-decoration:underline;">3D Drink Viewer →</a></span>
-              </div>
-              <div>
-                <small>Explore Identity</small>
-                <span><a href="about.html#monolith3d" style="color:var(--cobalt);text-decoration:underline;">3D Concrete Monolith →</a></span>
-              </div>
+          <aside class="tour-panel">
+            <div class="tour-panel__body">
+              <span class="eyebrow" id="tourEyebrow">01 / Ground Floor</span>
+              <h3 id="tourTitle">The Concrete Brew Bar</h3>
+              <p id="tourDesc">Poured-concrete counter built for precision—single-origin V60 pour-overs, slow-dripped Vietnamese phin coffees, and hand-whisked ceremonial matcha.</p>
+              <div class="tour-hotspot-hint" id="tourHint">La Marzocco-style matte espresso bar dialing in daily single-origin lots.</div>
             </div>
-            <div class="btn-row">
-              <a href="menu.html#drink3d" class="btn btn--cobalt">
-                Spin 3D Drinks
-                <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a href="about.html#monolith3d" class="btn btn--outline-ink">3D Logo Monolith</a>
+
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+              <div class="tour-meta">
+                <div><small>Best Hour</small><strong id="tourHour">08:00 – 11:30 AM</strong></div>
+                <div><small>Setup</small><strong id="tourSeat">Bar + Bench</strong></div>
+              </div>
+              <a href="menu.html" id="tourCta" class="btn btn--cobalt btn--pill" style="width:100%;">Explore Menu</a>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 3. 6-CARD ARCHITECTURAL BENTO GRID (2 Large Top + 4 Portrait Bottom) -->
+    <!-- 5. 6-CARD ARCHITECTURAL BENTO GRID (with 2.5D real-photo tilt & specular glare) -->
     <section class="bento-section" id="explore">
       <div class="container">
         <div class="section-head reveal">
@@ -189,36 +265,27 @@
         </div>
 
         <div class="bento-grid reveal">
-          <!-- Large Card 1 -->
-          <a href="menu.html?cat=coffee" class="bento-card bento-card--large">
+          <a href="menu.html?cat=coffee" class="bento-card bento-card--large" data-tilt data-cursor="COFFEE">
             <img src="assets/images/bento-coffee.jpg" alt="Specialty iced coffee poured over clear ice on cobalt saucer" loading="lazy">
             <span class="bento-card__index">01 / BREW BAR</span>
             <div class="bento-card__body">
               <h3 class="bento-card__title">Specialty Coffee</h3>
               <p class="bento-card__sub">Pour-overs · Vietnamese Phin · Cold Brew</p>
-              <span class="bento-card__link">
-                Explore Menu
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </span>
+              <span class="bento-card__link">Explore Menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
 
-          <!-- Large Card 2 -->
-          <a href="menu.html?cat=matcha" class="bento-card bento-card--large">
+          <a href="menu.html?cat=matcha" class="bento-card bento-card--large" data-tilt data-cursor="MATCHA">
             <img src="assets/images/bento-matcha.jpg" alt="Vibrant iced ceremonial matcha latte on raw concrete" loading="lazy">
             <span class="bento-card__index">02 / GREEN &amp; FUNCTIONAL</span>
             <div class="bento-card__body">
               <h3 class="bento-card__title">Matcha &amp; Functional</h3>
               <p class="bento-card__sub">Uji Ceremonial · Adaptogen Tonics · Seasonal Drops</p>
-              <span class="bento-card__link">
-                View Lineup
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </span>
+              <span class="bento-card__link">View Lineup <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
 
-          <!-- Small Card 3 -->
-          <a href="menu.html?cat=bites" class="bento-card bento-card--small">
+          <a href="menu.html?cat=bites" class="bento-card bento-card--small" data-tilt data-cursor="BITES">
             <img src="assets/images/bento-bites.jpg" alt="Artisanal sourdough tartine and croissant on concrete" loading="lazy">
             <span class="bento-card__index">03</span>
             <div class="bento-card__body">
@@ -228,8 +295,7 @@
             </div>
           </a>
 
-          <!-- Small Card 4 -->
-          <a href="events.html" class="bento-card bento-card--small">
+          <a href="events.html" class="bento-card bento-card--small" data-tilt data-cursor="EVENTS">
             <img src="assets/images/bento-events.jpg" alt="Live music vinyl night inside concrete space with cobalt light" loading="lazy">
             <span class="bento-card__index">04</span>
             <div class="bento-card__body">
@@ -239,8 +305,7 @@
             </div>
           </a>
 
-          <!-- Small Card 5 -->
-          <a href="visit.html#spaces" class="bento-card bento-card--small">
+          <a href="visit.html#spaces" class="bento-card bento-card--small" data-tilt data-cursor="SPACES">
             <img src="assets/images/bento-rooftop.jpg" alt="Minimalist concrete meeting room table with blue steel frame" loading="lazy">
             <span class="bento-card__index">05</span>
             <div class="bento-card__body">
@@ -250,8 +315,7 @@
             </div>
           </a>
 
-          <!-- Small Card 6 -->
-          <a href="visit.html" class="bento-card bento-card--small">
+          <a href="visit.html" class="bento-card bento-card--small" data-tilt data-cursor="MAPS">
             <img src="assets/images/bento-visit.jpg" alt="CEMNT brutalist concrete cafe entrance with cobalt door accent" loading="lazy">
             <span class="bento-card__index">06</span>
             <div class="bento-card__body">
@@ -264,7 +328,70 @@
       </div>
     </section>
 
-    <!-- 4. SPLIT 50/50 ABOUT SECTION -->
+    <!-- 6. INTERACTIVE "FIND YOUR POUR" DRINK LAB (Real Photography Matchmaker) -->
+    <section class="lab-section" id="drink-lab" aria-label="Find Your Pour Drink Lab">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Interactive Drink Lab</span>
+            <h2>Find Your Pour</h2>
+          </div>
+          <p>Tap your mood, temperature, and energy base—we'll match your exact CEMNT order with flavor specs.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <div>
+              <span class="lab-group__label">01 · Your Vibe</span>
+              <div class="lab-options">
+                <button type="button" class="lab-opt is-active" data-lab="vibe" data-value="focus">Deep Work</button>
+                <button type="button" class="lab-opt" data-lab="vibe" data-value="reset">Daytime Reset</button>
+                <button type="button" class="lab-opt" data-lab="vibe" data-value="sweet">Sweet Craving</button>
+                <button type="button" class="lab-opt" data-lab="vibe" data-value="night">Late Night</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="lab-group__label">02 · Temperature</span>
+              <div class="lab-options">
+                <button type="button" class="lab-opt is-active" data-lab="temp" data-value="iced">Iced &amp; Crisp</button>
+                <button type="button" class="lab-opt" data-lab="temp" data-value="hot">Warm &amp; Comfort</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="lab-group__label">03 · Energy Base</span>
+              <div class="lab-options">
+                <button type="button" class="lab-opt is-active" data-lab="boost" data-value="coffee">Specialty Coffee</button>
+                <button type="button" class="lab-opt" data-lab="boost" data-value="matcha">Ceremonial Matcha</button>
+                <button type="button" class="lab-opt" data-lab="boost" data-value="functional">Functional / Bites</button>
+              </div>
+            </div>
+          </div>
+
+          <article class="lab-result" id="labResult" data-tilt>
+            <div class="lab-result__media">
+              <img id="labImg" src="assets/images/menu-coldbrew.jpg" alt="18-Hour Black Cold Brew">
+              <span class="lab-result__badge" id="labBadge">Zero-Rush Focus</span>
+            </div>
+            <div class="lab-result__body">
+              <div class="lab-result__head">
+                <h3 id="labTitle">18-Hour Black Cold Brew</h3>
+                <span class="lab-result__price" id="labPrice">₹240</span>
+              </div>
+              <p id="labDesc" style="font-size:0.9rem;color:var(--slate);">Steeped slow for eighteen hours and served over a single block of crystal-clear ice. Clean cacao notes, zero harshness.</p>
+              <div class="lab-bars" id="labBars"></div>
+              <div class="btn-row" style="margin-top:0.25rem;">
+                <a id="labWhatsApp" href="https://wa.me/918019047383" target="_blank" rel="noopener" class="btn btn--cobalt btn--pill">Ask on WhatsApp →</a>
+                <a href="menu.html" class="btn btn--outline-ink btn--pill">Full Menu</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SPLIT 50/50 ABOUT SECTION -->
     <section class="about-split" aria-label="About CEMNT">
       <div class="about-split__media">
         <img src="assets/images/about-interior.jpg" alt="CEMNT raw concrete interior and blue spiral staircase" loading="lazy">
@@ -277,7 +404,7 @@
           Opened in Hyderabad's BNR Hills (near Jubilee Hills &amp; Banjara Hills), CEMNT leans into elemental brutalism—unapologetic concrete surfaces cut with sharp blue details and a blue spiral staircase.
         </p>
         <p class="about-split__text">
-          Behind the counter, the program pairs specialty coffee (including pour-overs and Vietnamese-style brews) with matcha, functional drinks, and comfort bites. Built to double as a daytime reset, a casual hangout, or a small-group spot—with rooftop seating and a dedicated meeting setup.
+          Behind the counter, the program pairs specialty coffee with matcha, functional drinks, and comfort bites. Built to double as a daytime reset, a casual hangout, or a small-group spot—with rooftop seating and a dedicated meeting setup.
         </p>
 
         <div class="about-split__specs">
@@ -297,7 +424,7 @@
 
         <div class="btn-row">
           <a href="about.html" class="btn btn--cobalt">
-            Discover Our Story
+            Flip Our Identity Card
             <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a href="menu.html" class="btn btn--outline-ink">Explore Menu</a>
@@ -305,7 +432,7 @@
       </div>
     </section>
 
-    <!-- 5. THE CEMNT EXPERIENCE — 4-Portrait Mood Gallery -->
+    <!-- 8. THE CEMNT EXPERIENCE — 4-Portrait Mood Gallery -->
     <section class="reel-section" aria-label="The CEMNT Experience">
       <div class="container">
         <div class="reel-head reveal">
@@ -315,55 +442,35 @@
         </div>
 
         <div class="reel-grid reveal">
-          <button type="button" class="reel-card" data-reel="reel-1">
+          <button type="button" class="reel-card" data-reel="reel-1" data-tilt>
             <img src="assets/images/reel-1.jpg" alt="Sculptural cobalt blue spiral staircase against raw concrete" loading="lazy">
             <div class="reel-card__caption">
-              <div>
-                <span>Architecture</span>
-                <strong>The Blue Spiral</strong>
-              </div>
-              <span class="reel-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              </span>
+              <div><span>Architecture</span><strong>The Blue Spiral</strong></div>
+              <span class="reel-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
             </div>
           </button>
 
-          <button type="button" class="reel-card" data-reel="reel-2">
+          <button type="button" class="reel-card" data-reel="reel-2" data-tilt>
             <img src="assets/images/reel-2.jpg" alt="Layered iced strawberry matcha latte on raw concrete" loading="lazy">
             <div class="reel-card__caption">
-              <div>
-                <span>Seasonal Drop</span>
-                <strong>Strawberry Matcha</strong>
-              </div>
-              <span class="reel-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              </span>
+              <div><span>Seasonal Drop</span><strong>Strawberry Matcha</strong></div>
+              <span class="reel-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
             </div>
           </button>
 
-          <button type="button" class="reel-card" data-reel="reel-3">
+          <button type="button" class="reel-card" data-reel="reel-3" data-tilt>
             <img src="assets/images/reel-3.jpg" alt="18-hour cold brew poured over a single clear ice cube" loading="lazy">
             <div class="reel-card__caption">
-              <div>
-                <span>Slow Steep</span>
-                <strong>18-Hour Cold Brew</strong>
-              </div>
-              <span class="reel-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              </span>
+              <div><span>Slow Steep</span><strong>18-Hour Cold Brew</strong></div>
+              <span class="reel-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
             </div>
           </button>
 
-          <button type="button" class="reel-card" data-reel="reel-4">
+          <button type="button" class="reel-card" data-reel="reel-4" data-tilt>
             <img src="assets/images/reel-4.jpg" alt="Country sourdough avocado tartine and flaky butter croissant" loading="lazy">
             <div class="reel-card__caption">
-              <div>
-                <span>All-Day Plate</span>
-                <strong>Morning Counter</strong>
-              </div>
-              <span class="reel-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              </span>
+              <div><span>All-Day Plate</span><strong>Morning Counter</strong></div>
+              <span class="reel-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
             </div>
           </button>
         </div>
@@ -377,66 +484,7 @@
       </div>
     </section>
 
-    <!-- 6. SPACES SPOTLIGHT (Rooftop & Meeting Setup) -->
-    <section class="spaces-section" aria-label="Spaces at CEMNT">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Beyond the Counter</span>
-            <h2>Spaces to Gather</h2>
-          </div>
-          <p>More than a coffee stop—designed for unhurried rooftop evenings, team sessions, and creative pop-ups.</p>
-        </div>
-
-        <div class="spaces-grid reveal">
-          <article class="space-card">
-            <div class="space-card__media">
-              <img src="assets/images/hero-3.jpg" alt="CEMNT open-air concrete rooftop terrace" loading="lazy">
-            </div>
-            <div class="space-card__body">
-              <span class="eyebrow">Upper Deck</span>
-              <h3>Rooftop Seating</h3>
-              <p>Open-air poured-concrete benches, cobalt steel railings, and golden-hour light above BNR Hills—made for late-evening brews and small groups.</p>
-              <div class="space-card__list">
-                <span class="tag tag--cobalt">Golden Hour</span>
-                <span class="tag">Open-Air</span>
-                <span class="tag">Group Friendly</span>
-              </div>
-              <div style="margin-top:0.5rem;">
-                <a href="contact.html?inquiry=rooftop" class="btn btn--ghost-cobalt">
-                  Inquire for Rooftop
-                  <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="space-card">
-            <div class="space-card__media">
-              <img src="assets/images/bento-rooftop.jpg" alt="CEMNT concrete meeting and presentation setup" loading="lazy">
-            </div>
-            <div class="space-card__body">
-              <span class="eyebrow">Focused Setup</span>
-              <h3>Meeting &amp; Presentation Room</h3>
-              <p>A separate quiet concrete table setup built for pitches, founder catch-ups, creative workshops, and focused remote work—with coffee on tap.</p>
-              <div class="space-card__list">
-                <span class="tag tag--cobalt">Private Setup</span>
-                <span class="tag">Work-Ready</span>
-                <span class="tag">Daytime Slots</span>
-              </div>
-              <div style="margin-top:0.5rem;">
-                <a href="contact.html?inquiry=meeting" class="btn btn--ghost-cobalt">
-                  Reserve Setup
-                  <svg class="arrow-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. CLOSING FULL-WIDTH BANNER -->
+    <!-- 9. CLOSING FULL-WIDTH PARALLAX BANNER -->
     <section class="closing-banner" aria-label="Visit CEMNT">
       <img src="assets/images/closing-banner.jpg" alt="CEMNT brutalist cafe facade glowing at dusk" class="closing-banner__bg" loading="lazy">
       <div class="closing-banner__scrim" aria-hidden="true"></div>
@@ -455,17 +503,16 @@
     </section>
   </main>
 
-  <!-- 8. FOOTER (4-Column Raw Cement Grey) -->
+  <!-- 10. FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" aria-label="CEMNT Home">
-            <img src="assets/images/logo-cobalt.png" alt="CEMNT — Coffee, matcha and functional">
+            <img src="assets/images/logo-cobalt.png" alt="CEMNT — Coffee, matcha and functional" class="logo-adapt">
           </a>
           <p>Coffee, matcha, and functional brews in the middle of the concrete chaos. BNR Hills, Hyderabad.</p>
         </div>
-
         <div class="footer-col">
           <h4>Explore</h4>
           <ul>
@@ -475,7 +522,6 @@
             <li><a href="events.html">Events &amp; Drops</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
           <h4>Connect</h4>
           <ul>
@@ -485,7 +531,6 @@
             <li><a href="https://www.instagram.com/drinksbycemnt/" target="_blank" rel="noopener">Drinks (@drinksbycemnt)</a></li>
           </ul>
         </div>
-
         <div class="footer-col">
           <h4>BNR Hills</h4>
           <ul>
@@ -496,15 +541,14 @@
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
         <span>© 2026 CEMNT. All rights reserved.</span>
-        <span>Preview concept · Menu items &amp; pricing indicative</span>
+        <span>Interactive Edition · Menu items &amp; pricing indicative</span>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Mood Gallery -->
+  <!-- Lightbox Modal -->
   <div class="lightbox" id="reelLightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
     <div class="lightbox__inner">
       <button type="button" class="lightbox__close" id="lbClose" aria-label="Close preview">&times;</button>
@@ -518,11 +562,13 @@
     </div>
   </div>
 
-  <!-- Floating Vertical TOP Pill -->
   <button type="button" class="top-pill" id="topPill" aria-label="Scroll to top">Top ↑</button>
 
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script type="module" src="assets/js/scenes3d.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/interactive.js" defer></script>
 </body>
 </html>

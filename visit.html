@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/interactive.css">
 </head>
 <body>
 
@@ -24,6 +25,10 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch day or night atmosphere">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label">08:00 Day</span>
+        </button>
         <a href="contact.html?inquiry=space" class="nav-cta">Book Space</a>
         <button type="button" class="nav-burger" data-open-nav aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
@@ -48,6 +53,10 @@
         </nav>
       </div>
       <div class="mobile-drawer__foot">
+        <button type="button" class="theme-toggle" data-theme-toggle style="width:fit-content;margin-bottom:0.75rem;">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label">08:00 Day</span>
+        </button>
         <p>Plot No. 59, Road No. 51, BNR Hills, Hyderabad</p>
         <p>Mon–Sun · 8:00 AM – 12:00 AM</p>
       </div>
@@ -174,7 +183,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html"><img src="assets/images/logo-cobalt.png" alt="CEMNT"></a>
+          <a href="index.html"><img src="assets/images/logo-cobalt.png" alt="CEMNT" class="logo-adapt"></a>
           <p>Coffee, matcha, and functional brews in the middle of the concrete chaos. BNR Hills, Hyderabad.</p>
         </div>
         <div class="footer-col">
@@ -213,7 +222,11 @@
   </footer>
 
   <button type="button" class="top-pill" id="topPill" aria-label="Scroll to top">Top ↑</button>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/interactive.js" defer></script>
 </body>
 </html>

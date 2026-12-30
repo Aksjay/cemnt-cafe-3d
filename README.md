@@ -1,17 +1,20 @@
-# CEMNT — 3D Interactive Edition
+# CEMNT — Interactive Motion Edition
 
-Upgraded **Three.js / WebGL** interactive edition of the **CEMNT** café website (BNR Hills, Hyderabad), built to sit alongside the clean base edition with **$0/month static hosting** and full mobile compatibility.
+Agency-grade editorial & interactive edition of the **CEMNT** café website (BNR Hills, Hyderabad), powered by **real high-res photography**, **Lenis smooth scroll**, **GSAP ScrollTrigger**, tactile 2.5D depth, and **$0/month static hosting** — zero low-res CGI.
 
 ## Both Editions Side-by-Side
-- **3D Interactive Edition (this repo):**
+- **Interactive Edition (this repo):**
   - Repository: https://github.com/Aksjay/cemnt-cafe-3d
   - Live Preview: https://aksjay.github.io/cemnt-cafe-3d/
 - **Base Edition (clean classic version):**
   - Repository: https://github.com/Aksjay/cemnt-cafe
   - Live Preview: https://aksjay.github.io/cemnt-cafe/
 
-## Interactive 3D Visuals Included
-All scenes use lightweight procedural Three.js (`r188`) geometry with `IntersectionObserver` pausing so off-screen scenes consume **0% GPU** on mobile devices:
-1. **Interactive 3D Cobalt Spiral Staircase** (`index.html#staircase3d`) — Orbit drag, scroll-linked tilt, board-formed concrete shadows, and espresso counter scale model.
-2. **Interactive 3D Drink Viewer** (`menu.html#drink3d`) — 360° fluted glass on raw concrete & cobalt coaster with smooth live morphing between **Vietnamese Phin Iced Coffee**, **Ceremonial Matcha Latte**, **Strawberry Matcha Layered**, and **18-Hour Cold Brew**.
-3. **3D Brutalist Concrete Monolith Logo Card** (`about.html#monolith3d`) — Hover tilt & 360° flip between the cobalt front plate and engraved BNR Hills coordinate back plate.
+## Highlights Built Into This Edition
+1. **Day ↔ Night Architectural Theme Switch (`08:00 Day` / `23:00 Night`)** — Transforms the entire site between sunlit plaster concrete and moody brutalist midnight cobalt across every page (`localStorage` persisted).
+2. **Cinema Preloader Curtain & Scroll Choreography** — Fast session-once cobalt curtain wipe, **Lenis** smooth inertia scroll, **GSAP ScrollTrigger** parallax, and scroll-scrubbed kinetic typography.
+3. **Interactive Architectural Hotspot Tour** (`index.html#tour`) — Real-photo zone switcher (`Brew Bar`, `Blue Spiral`, `Rooftop & Focus`, `After Dark`) with pulsing cobalt coordinate pins.
+4. **Interactive "Find Your Pour" Drink Lab** (`index.html#drink-lab`) — 3-tap matchmaker recommending exact CEMNT drinks with animated flavor profile bars & WhatsApp share.
+5. **Hover-Reveal Editorial Menu** (`menu.html`) — Real-photo spotlight preview alongside full filtering, search, and Quick-View drawer.
+6. **Glossy CSS 3D Flip Identity Card** (`about.html`) — Real uploaded `CEMNT` logo on cobalt steel front & BNR Hills coordinates on concrete back.
+7. **2.5D Real-Photo Perspective Tilt, Specular Sheen & Magnetic Desktop Cursor** — Automatically disabled on touch devices for smooth mobile performance.

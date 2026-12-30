@@ -1,23 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Our Story &amp; 3D Monolith — CEMNT 3D</title>
-  <meta name="description" content="The story behind CEMNT in BNR Hills, Hyderabad—featuring the interactive 3D brutalist concrete monolith logo card.">
+  <title>Our Story — CEMNT Interactive Edition | Elemental Brutalism in Hyderabad</title>
+  <meta name="description" content="The story behind CEMNT in BNR Hills, Hyderabad—featuring our tactile flip identity card, architecture, and beverage program.">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
-    }
-  }
-  </script>
+  <link rel="stylesheet" href="assets/css/interactive.css">
 </head>
 <body>
 
@@ -32,6 +25,10 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch day or night atmosphere">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label">08:00 Day</span>
+        </button>
         <a href="contact.html?inquiry=space" class="nav-cta">Book Space</a>
         <button type="button" class="nav-burger" data-open-nav aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
@@ -56,6 +53,10 @@
         </nav>
       </div>
       <div class="mobile-drawer__foot">
+        <button type="button" class="theme-toggle" data-theme-toggle style="width:fit-content;margin-bottom:0.75rem;">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label">08:00 Day</span>
+        </button>
         <p>Plot No. 59, Road No. 51, BNR Hills, Hyderabad</p>
         <p>Mon–Sun · 8:00 AM – 12:00 AM</p>
       </div>
@@ -84,41 +85,58 @@
       </div>
     </section>
 
-    <!-- 3D Brutalist Concrete Monolith Logo Card -->
-    <section class="stage3d-section" id="monolith3d" aria-label="Interactive 3D Concrete Monolith">
+    <!-- Tactile Glossy Flip Identity Card (razor-sharp real logos, CSS 3D sheen) -->
+    <section class="section-pad">
       <div class="container">
-        <div class="stage3d-grid stage3d-grid--reverse">
-          <div class="stage3d-panel">
-            <span class="eyebrow">3D Identity Object</span>
-            <h2>The Concrete Monolith</h2>
-            <p>Move your cursor across the frame—or drag 360° on your phone—to inspect both sides of CEMNT's signature raw-concrete slab edged in #0049AF cobalt steel. Flip it around to see the BNR Hills coordinates engraved on the back.</p>
-            <div class="stage3d-specs">
-              <div>
-                <small>Front Face</small>
-                <span>Cobalt Steel · Wordmark</span>
+        <div class="split-grid" style="align-items:center;">
+          <div class="id-card-stage">
+            <div class="id-card" id="cemntIdCard" role="button" tabindex="0" aria-label="Flip CEMNT identity card" data-cursor="FLIP">
+              <div class="id-card__face id-card__front">
+                <div class="id-card__sheen" aria-hidden="true"></div>
+                <div class="id-card__top">
+                  <span>Membership · Identity</span>
+                  <span>No. 059 / HYD</span>
+                </div>
+                <img src="assets/images/logo-white.png" alt="CEMNT" class="id-card__logo">
+                <div class="id-card__bottom">
+                  <span>BNR Hills · Road 51</span>
+                  <span>Tap to Flip ↻</span>
+                </div>
               </div>
-              <div>
-                <small>Back Face</small>
-                <span>Plaster · BNR Hills Coords</span>
+              <div class="id-card__face id-card__back">
+                <div class="id-card__top">
+                  <span style="color:#0049AF;font-weight:700;">Plot 59 · Road 51</span>
+                  <span>17.4165° N</span>
+                </div>
+                <img src="assets/images/logo-cobalt.png" alt="CEMNT" class="id-card__logo">
+                <div class="id-card__bottom">
+                  <span>Open 08:00 — 00:00</span>
+                  <span style="color:#0049AF;font-weight:700;">@cemnt.daily</span>
+                </div>
               </div>
             </div>
-            <div class="btn-row">
-              <a href="index.html#staircase3d" class="btn btn--cobalt">View 3D Staircase</a>
-              <a href="menu.html#drink3d" class="btn btn--outline-ink">Spin 3D Drinks</a>
-            </div>
+            <span class="id-card__hint">↻ Tap or click the card to flip sides</span>
           </div>
 
-          <div class="stage3d-frame" data-3d-scene="monolith" role="img" aria-label="Interactive 3D brutalist concrete monolith displaying CEMNT logo">
-            <span class="tag tag--cobalt stage3d-top-tag" style="background:var(--cobalt);color:var(--white);border-color:transparent;">03 / Interactive 3D Monolith</span>
-            <div class="stage3d-hud">
-              <span class="stage3d-pill">Hover to Tilt · Drag to Flip 360°</span>
+          <div style="display:flex;flex-direction:column;gap:1.15rem;">
+            <span class="eyebrow">The Identity</span>
+            <h2 class="display-title" style="font-size:clamp(1.8rem,3.2vw,2.65rem);">Cobalt Steel Meets Quiet Plaster</h2>
+            <p style="color:var(--slate);font-size:0.98rem;line-height:1.72;">
+              Every touchpoint at CEMNT strips back the noise: raw board-formed concrete walls, sharp #0049AF cobalt accents, and bold geometric typography designed to stay crisp in morning sunlight and moody at midnight.
+            </p>
+            <p style="color:var(--slate);font-size:0.95rem;line-height:1.7;">
+              Toggle <strong>08:00 Day / 23:00 Night</strong> in the top bar to feel both halves of the space.
+            </p>
+            <div class="btn-row">
+              <a href="index.html#tour" class="btn btn--cobalt">Explore Space Tour</a>
+              <a href="visit.html" class="btn btn--outline-ink">Visit BNR Hills</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="about-split" style="border-top:none;">
+    <section class="about-split">
       <div class="about-split__media">
         <img src="assets/images/about-interior.jpg" alt="Concrete walls and blue spiral staircase at CEMNT" loading="lazy">
       </div>
@@ -129,7 +147,7 @@
           Opened in Hyderabad's BNR Hills (near Jubilee Hills &amp; Banjara Hills), CEMNT leans into elemental brutalism—unapologetic concrete surfaces cut with sharp blue details and a signature blue spiral staircase.
         </p>
         <p class="about-split__text">
-          The light neutral shell was built to stay quiet so the sunlight, green matcha, amber pour-overs, and people inside take center stage. No visual clutter—just clean form, honest texture, and room to breathe.
+          The light neutral shell stays quiet so the sunlight, green matcha, amber pour-overs, and people inside take center stage. No visual clutter—just clean form, honest texture, and room to breathe.
         </p>
         <div class="btn-row">
           <a href="visit.html" class="btn btn--cobalt">Plan Your Visit</a>
@@ -148,47 +166,21 @@
           <p>Every drink on the bar is built around clarity, balance, and daily ritual.</p>
         </div>
         <div class="pillars-grid reveal">
-          <article class="pillar-card">
+          <article class="pillar-card" data-tilt>
             <span class="pillar-card__num">01</span>
             <h3>Specialty Coffee</h3>
             <p>From crisp single-origin V60 pour-overs and 18-hour cold brews to bold Vietnamese-style phin extractions poured over dense clear ice.</p>
           </article>
-          <article class="pillar-card">
+          <article class="pillar-card" data-tilt>
             <span class="pillar-card__num">02</span>
             <h3>Ceremonial Matcha</h3>
             <p>Vibrant hand-whisked matcha served straight, layered with seasonal strawberry compotes, or topped with silky cold foam.</p>
           </article>
-          <article class="pillar-card">
+          <article class="pillar-card" data-tilt>
             <span class="pillar-card__num">03</span>
             <h3>Functional &amp; Bites</h3>
             <p>Botanical citrus tonics, cacao oat focus lattes, laminated croissants, and comfort sourdough tartines built for daytime resets.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad">
-      <div class="container">
-        <div class="split-grid">
-          <div class="info-panel">
-            <span class="eyebrow">Space Specs</span>
-            <h2 class="display-title" style="font-size:1.9rem;">Built for More Than a Quick Cup</h2>
-            <div class="info-row">
-              <small>Daytime Reset</small>
-              <p>Bright concrete seating, calm gallery lighting, and unhurried corners for solo reading or deep work.</p>
-            </div>
-            <div class="info-row">
-              <small>Rooftop Terrace</small>
-              <p>Open-air seating above BNR Hills—best during golden hour and breezy Hyderabad evenings.</p>
-            </div>
-            <div class="info-row">
-              <small>Meeting &amp; Presentation Setup</small>
-              <p>A separate small-group setup noted for team syncs, client presentations, and focused creative sessions.</p>
-            </div>
-          </div>
-          <div style="aspect-ratio:4/5;overflow:hidden;border:1px solid var(--border);background:var(--surface-cement);">
-            <img src="assets/images/bento-visit.jpg" alt="CEMNT exterior concrete facade" style="width:100%;height:100%;object-fit:cover;">
-          </div>
         </div>
       </div>
     </section>
@@ -198,7 +190,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html"><img src="assets/images/logo-cobalt.png" alt="CEMNT"></a>
+          <a href="index.html"><img src="assets/images/logo-cobalt.png" alt="CEMNT" class="logo-adapt"></a>
           <p>Coffee, matcha, and functional brews in the middle of the concrete chaos. BNR Hills, Hyderabad.</p>
         </div>
         <div class="footer-col">
@@ -231,14 +223,17 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 CEMNT. All rights reserved.</span>
-        <span>Preview concept · Menu items &amp; pricing indicative</span>
+        <span>Interactive Edition · Menu items &amp; pricing indicative</span>
       </div>
     </div>
   </footer>
 
   <button type="button" class="top-pill" id="topPill" aria-label="Scroll to top">Top ↑</button>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script type="module" src="assets/js/scenes3d.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/interactive.js" defer></script>
 </body>
 </html>

@@ -1,31 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Menu &amp; 3D Drink Viewer — CEMNT 3D</title>
-  <meta name="description" content="Spin CEMNT's signature coffee and matcha drinks in interactive 3D and explore the full BNR Hills menu.">
+  <title>Menu — CEMNT Interactive Edition | Coffee, Matcha &amp; Functional Brews</title>
+  <meta name="description" content="Explore CEMNT's hover-reveal editorial menu, signature visual pours, tasting notes, and full BNR Hills counter board.">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
-    }
-  }
-  </script>
+  <link rel="stylesheet" href="assets/css/interactive.css">
 </head>
 <body>
 
   <header class="site-header" aria-label="Main navigation">
     <div class="container nav-bar">
-      <a href="index.html" class="nav-brand" aria-label="CEMNT Home">
-        <img src="assets/images/wordmark-white.png" alt="CEMNT">
-      </a>
+      <a href="index.html" class="nav-brand" aria-label="CEMNT Home"><img src="assets/images/wordmark-white.png" alt="CEMNT"></a>
       <nav class="nav-links" aria-label="Primary links">
         <a href="menu.html" class="is-active">Menu</a>
         <a href="about.html">Story</a>
@@ -34,10 +25,12 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-actions">
-        <a href="contact.html?inquiry=space" class="nav-cta">Book Space</a>
-        <button type="button" class="nav-burger" data-open-nav aria-label="Open menu">
-          <span></span><span></span><span></span>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch day or night atmosphere">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label">08:00 Day</span>
         </button>
+        <a href="contact.html?inquiry=space" class="nav-cta">Book Space</a>
+        <button type="button" class="nav-burger" data-open-nav aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -50,7 +43,7 @@
           <img src="assets/images/wordmark-white.png" alt="CEMNT">
           <button type="button" class="mobile-drawer__close" data-close-nav aria-label="Close menu">&times;</button>
         </div>
-        <nav class="mobile-drawer__nav" aria-label="Mobile links">
+        <nav class="mobile-drawer__nav">
           <a href="index.html">Home <span>01</span></a>
           <a href="menu.html">Menu <span>02</span></a>
           <a href="about.html">Story <span>03</span></a>
@@ -60,13 +53,16 @@
         </nav>
       </div>
       <div class="mobile-drawer__foot">
+        <button type="button" class="theme-toggle" data-theme-toggle style="width:fit-content;margin-bottom:0.75rem;">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label">08:00 Day</span>
+        </button>
         <p>Plot No. 59, Road No. 51, BNR Hills, Hyderabad</p>
         <p>Mon–Sun · 8:00 AM – 12:00 AM</p>
       </div>
     </div>
   </aside>
 
-  <!-- Roast-inspired subtle location bar -->
   <div class="location-strip">
     <div class="container location-strip__inner">
       <div class="location-strip__left">
@@ -74,8 +70,8 @@
         <span><strong>CEMNT BNR Hills</strong> · Open Daily 8:00 AM – 12:00 AM</span>
       </div>
       <div class="location-strip__links">
+        <a href="index.html#drink-lab">Try Drink Lab →</a>
         <a href="https://maps.app.goo.gl/b1ziE3z1rAJKuGti8" target="_blank" rel="noopener">Directions ↗</a>
-        <a href="https://wa.me/918019047383" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </div>
@@ -85,61 +81,33 @@
       <div class="container page-hero__inner">
         <span class="eyebrow eyebrow--light">All-Day Counter</span>
         <h1>The Menu</h1>
-        <p>Precision pour-overs, Vietnamese phin iced coffees, Uji ceremonial matcha, functional botanical brews, and everyday comfort bites. Served fresh at BNR Hills.</p>
+        <p>Precision pour-overs, Vietnamese phin iced coffees, Uji ceremonial matcha, functional botanical brews, and everyday comfort bites.</p>
       </div>
     </section>
 
-    <!-- Interactive 3D Drink Viewer (Spin & Switch Flavors) -->
-    <section class="stage3d-section" id="drink3d" aria-label="Interactive 3D Drink Viewer">
+    <!-- Editorial Hover-Reveal Spotlight (Real High-Res Photography!) -->
+    <section class="section-pad section-pad--cement">
       <div class="container">
-        <div class="stage3d-grid">
-          <div class="stage3d-frame" data-3d-scene="drinks" role="img" aria-label="Interactive 3D glass drink viewer on cobalt coaster and raw concrete plinth">
-            <span class="tag tag--cobalt stage3d-top-tag" style="background:var(--cobalt);color:var(--white);border-color:transparent;">02 / Interactive 3D Bar</span>
-            <div class="stage3d-hud">
-              <span class="stage3d-pill">Drag 360° to Spin Glass</span>
-              <span class="stage3d-pill" style="background:rgba(0,73,175,0.88);">Switch Flavors →</span>
-            </div>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Signature Lineup</span>
+            <h2>Hover or Tap to Preview</h2>
           </div>
+          <p>Real pours from the counter—hover any line on desktop or tap to inspect full tasting notes.</p>
+        </div>
 
-          <div class="stage3d-panel">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
-              <span class="eyebrow">Interactive 3D Pour</span>
-              <span class="tag tag--cobalt" id="d3Tag">Bestseller</span>
+        <div class="editorial-menu-wrap">
+          <div class="editorial-list" id="editorialList"></div>
+          <aside class="editorial-preview" aria-label="Selected pour preview">
+            <div class="editorial-preview__media">
+              <img id="edPrevImg" src="assets/images/menu-vietnamese.jpg" alt="Vietnamese Phin Iced Coffee">
             </div>
-
-            <div class="drink-switcher" role="group" aria-label="Choose 3D drink">
-              <button type="button" class="drink-pill is-active" data-drink="vietnamese">Vietnamese</button>
-              <button type="button" class="drink-pill" data-drink="matcha">Matcha</button>
-              <button type="button" class="drink-pill" data-drink="strawberry">Strawberry</button>
-              <button type="button" class="drink-pill" data-drink="coldbrew">Cold Brew</button>
+            <div class="editorial-preview__body">
+              <strong id="edPrevName">Vietnamese Phin Iced Coffee — ₹270</strong>
+              <p id="edPrevDesc">Bold dark-roast extraction slow-dripped over silky condensed milk and dense clear ice.</p>
+              <span class="tag tag--cobalt" id="edPrevNotes" style="width:fit-content;margin-top:0.25rem;">Dark Caramel · Roasted Walnut · Velvety</span>
             </div>
-
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;">
-              <h2 id="d3Name" style="font-size:clamp(1.35rem,2.4vw,1.9rem);">Vietnamese Phin Iced Coffee</h2>
-              <strong id="d3Price" style="font-family:var(--font-sub);font-size:1.3rem;color:var(--cobalt);white-space:nowrap;">₹270</strong>
-            </div>
-
-            <p id="d3Desc">Slow-dripped dark roast pulled over silky condensed milk and clear ice—spin the glass to see the signature layers.</p>
-
-            <div class="stage3d-specs">
-              <div>
-                <small>Serve Size</small>
-                <span id="d3Unit">280 ml · Iced</span>
-              </div>
-              <div>
-                <small>Base / Build</small>
-                <span id="d3Base">House Phin Blend</span>
-              </div>
-              <div style="grid-column:1 / -1;">
-                <small>Tasting Notes</small>
-                <span id="d3Notes">Dark Caramel · Roasted Walnut · Velvety</span>
-              </div>
-            </div>
-
-            <a id="d3WhatsApp" href="https://wa.me/918019047383" target="_blank" rel="noopener" class="btn btn--cobalt btn--pill" style="width:fit-content;">
-              Ask About This Pour →
-            </a>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -166,16 +134,14 @@
     <section class="menu-section-wrap">
       <div class="container">
         <div class="menu-note">
-          <span><strong>Showcase Menu:</strong> Tap any item for tasting notes and details. <em>(Sample preview lineup — prices &amp; seasonal availability are indicative and easy to update.)</em></span>
+          <span><strong>Showcase Menu:</strong> Tap any item for tasting notes and details. <em>(Sample preview lineup — prices &amp; seasonal availability are indicative.)</em></span>
           <a href="https://wa.me/918019047383" target="_blank" rel="noopener" style="color:var(--cobalt);font-weight:600;white-space:nowrap;">Ask on WhatsApp →</a>
         </div>
-
         <div id="menuContainer"></div>
       </div>
     </section>
   </main>
 
-  <!-- Slide-out Quick-View Drawer (No Cart) -->
   <aside class="drawer" id="quickView" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Item details">
     <div class="drawer__backdrop"></div>
     <div class="drawer__panel">
@@ -194,23 +160,12 @@
         </div>
         <p class="drawer__desc" id="qvDesc"></p>
         <div class="drawer__specs">
-          <div class="drawer__spec">
-            <small>Serve Size</small>
-            <span id="qvUnit"></span>
-          </div>
-          <div class="drawer__spec">
-            <small>Base / Build</small>
-            <span id="qvBase"></span>
-          </div>
-          <div class="drawer__spec" style="grid-column:1 / -1;">
-            <small>Tasting Notes</small>
-            <span id="qvNotes"></span>
-          </div>
+          <div class="drawer__spec"><small>Serve Size</small><span id="qvUnit"></span></div>
+          <div class="drawer__spec"><small>Base / Build</small><span id="qvBase"></span></div>
+          <div class="drawer__spec" style="grid-column:1 / -1;"><small>Tasting Notes</small><span id="qvNotes"></span></div>
         </div>
         <div class="drawer__actions">
-          <a id="qvWhatsApp" href="https://wa.me/918019047383" target="_blank" rel="noopener" class="btn btn--cobalt btn--pill">
-            Ask About This Item on WhatsApp
-          </a>
+          <a id="qvWhatsApp" href="https://wa.me/918019047383" target="_blank" rel="noopener" class="btn btn--cobalt btn--pill">Ask About This Item on WhatsApp</a>
           <a href="visit.html" class="btn btn--outline-ink btn--pill">Get Directions to BNR Hills</a>
         </div>
       </div>
@@ -221,7 +176,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html"><img src="assets/images/logo-cobalt.png" alt="CEMNT"></a>
+          <a href="index.html"><img src="assets/images/logo-cobalt.png" alt="CEMNT" class="logo-adapt"></a>
           <p>Coffee, matcha, and functional brews in the middle of the concrete chaos. BNR Hills, Hyderabad.</p>
         </div>
         <div class="footer-col">
@@ -254,14 +209,17 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 CEMNT. All rights reserved.</span>
-        <span>Preview concept · Menu items &amp; pricing indicative</span>
+        <span>Interactive Edition · Menu items &amp; pricing indicative</span>
       </div>
     </div>
   </footer>
 
   <button type="button" class="top-pill" id="topPill" aria-label="Scroll to top">Top ↑</button>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script type="module" src="assets/js/scenes3d.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/interactive.js" defer></script>
 </body>
 </html>
