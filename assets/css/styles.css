@@ -2575,10 +2575,18 @@ ul, ol {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Safe CSS Grid overflow guard across all layouts */
+.bento-grid > *,
+.reel-grid > *,
+.spaces-grid > *,
+.events-grid > *,
+.pillars-grid > *,
+.split-grid > *,
+.about-split > * {
+  min-width: 0;
+}
+
+/* Remove 300ms mobile tap delay on all interactive controls */
+a, button, select, input, textarea {
+  touch-action: manipulation;
 }

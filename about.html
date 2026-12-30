@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Our Story — CEMNT Interactive Edition | Elemental Brutalism in Hyderabad</title>
-  <meta name="description" content="The story behind CEMNT in BNR Hills, Hyderabad—featuring our tactile flip identity card, architecture, and beverage program.">
+  <meta name="description" content="The story behind CEMNT in BNR Hills, Hyderabad—raw concrete, cobalt steel, architecture, and beverage program.">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=4">
-  <link rel="stylesheet" href="assets/css/interactive.css?v=4">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="assets/css/interactive.css?v=5">
 </head>
 <body>
 
@@ -85,37 +85,12 @@
       </div>
     </section>
 
-    <!-- Tactile Glossy Flip Identity Card (razor-sharp real logos, CSS 3D sheen) -->
+    <!-- Clean Real-Photo Editorial Intro (3D flip logo removed) -->
     <section class="section-pad">
       <div class="container">
         <div class="split-grid" style="align-items:center;">
-          <div class="id-card-stage">
-            <div class="id-card" id="cemntIdCard" role="button" tabindex="0" aria-label="Flip CEMNT identity card" data-cursor="FLIP">
-              <div class="id-card__face id-card__front">
-                <div class="id-card__sheen" aria-hidden="true"></div>
-                <div class="id-card__top">
-                  <span>Membership · Identity</span>
-                  <span>No. 059 / HYD</span>
-                </div>
-                <img src="assets/images/logo-white.png" alt="CEMNT" class="id-card__logo">
-                <div class="id-card__bottom">
-                  <span>BNR Hills · Road 51</span>
-                  <span>Tap to Flip ↻</span>
-                </div>
-              </div>
-              <div class="id-card__face id-card__back">
-                <div class="id-card__top">
-                  <span style="color:#0049AF;font-weight:700;">Plot 59 · Road 51</span>
-                  <span>17.4165° N</span>
-                </div>
-                <img src="assets/images/logo-cobalt.png" alt="CEMNT" class="id-card__logo">
-                <div class="id-card__bottom">
-                  <span>Open 08:00 — 00:00</span>
-                  <span style="color:#0049AF;font-weight:700;">@cemnt.daily</span>
-                </div>
-              </div>
-            </div>
-            <span class="id-card__hint">↻ Tap or click the card to flip sides</span>
+          <div style="aspect-ratio:4/3;overflow:hidden;border:1px solid var(--border-strong);background:var(--surface-cement);" data-tilt>
+            <img src="assets/images/bento-visit.jpg" alt="CEMNT brutalist poured-concrete facade with cobalt blue steel beam" style="width:100%;height:100%;object-fit:cover;">
           </div>
 
           <div style="display:flex;flex-direction:column;gap:1.15rem;">
@@ -233,6 +208,6 @@
 
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/app.js" defer></script>
-  <script src="assets/js/interactive.js?v=4" defer></script>
+  <script src="assets/js/interactive.js?v=5" defer></script>
 </body>
 </html>

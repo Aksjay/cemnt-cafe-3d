@@ -1,12 +1,11 @@
 /* ==========================================================================
-   CEMNT INTERACTIVE EDITION — Ultra-Smooth 120Hz GPU Motion Engine
-   - Zero wheel hijacking (native compositor scrolling = instant butter feel)
-   - Zero continuous SVG filters or full-screen blur repaints
-   - GPU transform-only rAF parallax, sleeping cursor loop, rAF-throttled tilt
+   CEMNT INTERACTIVE EDITION — Ultra-Smooth Bug-Free GPU Motion Engine
+   - Zero 3D logo / zero floating cursor dots / zero reduced-motion lockouts
+   - Pure native compositor scrolling + lightweight rAF translate3d parallax
+   - Instant responsive touch + mouse interactions (Space Tour, Drink Lab, Menu)
    ========================================================================== */
 
 (function () {
-  const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE_POINTER = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ------------------------------------------------------------------------
@@ -36,96 +35,75 @@
   syncThemeButtons();
 
   /* ------------------------------------------------------------------------
-     2. ULTRA-FAST CSS GPU CURTAIN INTRO (No GSAP needed, plays once/session)
+     2. FAST CSS GPU CURTAIN INTRO (once per session, safe fallback)
      ------------------------------------------------------------------------ */
   const curtain = document.getElementById('cemntCurtain');
   if (curtain) {
-    if (REDUCED || sessionStorage.getItem('cemnt-intro-played') === '1') {
+    if (sessionStorage.getItem('cemnt-intro-played') === '1') {
       curtain.classList.add('is-hidden');
     } else {
       sessionStorage.setItem('cemnt-intro-played', '1');
       requestAnimationFrame(() => curtain.classList.add('is-ready'));
-      setTimeout(() => curtain.classList.add('is-leaving'), 520);
-      setTimeout(() => curtain.classList.add('is-hidden'), 1150);
+      setTimeout(() => curtain.classList.add('is-leaving'), 460);
+      setTimeout(() => curtain.classList.add('is-hidden'), 1080);
     }
   }
 
   /* ------------------------------------------------------------------------
-     3. SILKY 120HZ NATIVE-SCROLL GPU PARALLAX (Zero wheel lag, zero reflow!)
+     3. SILKY 120HZ NATIVE-SCROLL GPU PARALLAX (Zero wheel lag, zero reflow)
      ------------------------------------------------------------------------ */
-  if (!REDUCED) {
-    const heroWord = document.querySelector('.hero__ambient-word');
-    const heroCenter = document.querySelector('.hero__center');
-    const heroSection = document.querySelector('.hero');
-    const kineticBand = document.querySelector('.kinetic-band');
-    const kineticRows = Array.from(document.querySelectorAll('[data-kinetic]')).map(el => ({
-      el,
-      dir: Number(el.dataset.kinetic || 1)
-    }));
-    const parallaxImgs = Array.from(document.querySelectorAll('.about-split__media img, .closing-banner__bg')).map(img => ({
-      img,
-      wrap: img.parentElement
-    }));
+  const heroWord = document.querySelector('.hero__ambient-word');
+  const heroCenter = document.querySelector('.hero__center');
+  const heroSection = document.querySelector('.hero');
+  const parallaxImgs = Array.from(document.querySelectorAll('.about-split__media img, .closing-banner__bg')).map(img => ({
+    img,
+    wrap: img.parentElement
+  }));
 
-    let scrollTicking = false;
-    function updateScrollEffects() {
-      scrollTicking = false;
-      const y = window.scrollY;
-      const vh = window.innerHeight || 800;
+  let scrollTicking = false;
+  function updateScrollEffects() {
+    scrollTicking = false;
+    const y = window.scrollY;
+    const vh = window.innerHeight || 800;
 
-      // Hero gentle depth fade & drift (only while hero is near viewport)
-      if (heroSection && y < vh * 1.15) {
-        const p = Math.min(1, y / vh);
-        if (heroWord) heroWord.style.transform = `translate3d(-50%, ${(-p * 64).toFixed(1)}px, 0)`;
-        if (heroCenter) {
-          heroCenter.style.transform = `translate3d(0, ${(p * 56).toFixed(1)}px, 0)`;
-          heroCenter.style.opacity = String(Math.max(0.18, 1 - p * 0.85));
-        }
-      }
-
-      // Kinetic opposing typography lines (pure translate3d — zero repaint)
-      if (kineticBand && kineticRows.length) {
-        const r = kineticBand.getBoundingClientRect();
-        if (r.bottom > -60 && r.top < vh + 60) {
-          const p = (vh - r.top) / (vh + r.height); // 0 -> 1
-          for (const row of kineticRows) {
-            const x = row.dir > 0 ? (-6 + p * 12) : (2 - p * 12);
-            row.el.style.transform = `translate3d(${x.toFixed(2)}%, 0, 0)`;
-          }
-        }
-      }
-
-      // Gentle vertical parallax inside About split & Closing banner
-      for (const item of parallaxImgs) {
-        const r = item.wrap.getBoundingClientRect();
-        if (r.bottom > -80 && r.top < vh + 80) {
-          const p = (vh - r.top) / (vh + r.height) - 0.5;
-          item.img.style.transform = `translate3d(0, ${(p * 42).toFixed(1)}px, 0) scale(1.08)`;
-        }
+    if (heroSection && y < vh * 1.15) {
+      const p = Math.min(1, y / vh);
+      if (heroWord) heroWord.style.transform = `translate3d(-50%, ${(-p * 56).toFixed(1)}px, 0)`;
+      if (heroCenter) {
+        heroCenter.style.transform = `translate3d(0, ${(p * 48).toFixed(1)}px, 0)`;
+        heroCenter.style.opacity = String(Math.max(0.22, 1 - p * 0.8));
       }
     }
 
-    window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        scrollTicking = true;
-        requestAnimationFrame(updateScrollEffects);
+    for (const item of parallaxImgs) {
+      const r = item.wrap.getBoundingClientRect();
+      if (r.bottom > -80 && r.top < vh + 80) {
+        const p = (vh - r.top) / (vh + r.height) - 0.5;
+        item.img.style.transform = `translate3d(0, ${(p * 38).toFixed(1)}px, 0) scale(1.08)`;
       }
-    }, { passive: true });
-    updateScrollEffects();
-
-    // Smooth anchor scrolling only when user clicks an in-page #link
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', (e) => {
-        const id = a.getAttribute('href');
-        if (id.length < 2) return;
-        const target = document.querySelector(id);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
+    }
   }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollEffects);
+    }
+  }, { passive: true });
+  updateScrollEffects();
+
+  // Smooth anchor scrolling only when user clicks an in-page #link
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length < 2) return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
 
   /* ------------------------------------------------------------------------
      4. INTERACTIVE ARCHITECTURAL HOTSPOT TOUR (Real Photos + Cobalt Pins)
@@ -196,6 +174,13 @@
     const ctaEl = document.getElementById('tourCta');
     const hintEl = document.getElementById('tourHint');
 
+    function animateSwap(el) {
+      if (!el) return;
+      el.classList.remove('is-anim-swap');
+      void el.offsetWidth;
+      el.classList.add('is-anim-swap');
+    }
+
     function setZone(key) {
       const z = ZONES[key];
       if (!z) return;
@@ -211,12 +196,7 @@
         ctaEl.href = z.ctaHref;
       }
       if (hintEl) hintEl.textContent = z.hints['1'];
-      const panelBody = document.querySelector('.tour-panel__body');
-      if (panelBody && !REDUCED) {
-        panelBody.classList.remove('is-anim-swap');
-        void panelBody.offsetWidth;
-        panelBody.classList.add('is-anim-swap');
-      }
+      animateSwap(document.querySelector('.tour-panel__body'));
       document.querySelectorAll('.hotspot').forEach(p => {
         p.classList.toggle('is-active', p.dataset.zone === key && p.dataset.pin === '1');
       });
@@ -232,11 +212,7 @@
         });
         if (hintEl) {
           hintEl.textContent = z.hints[pin.dataset.pin] || '';
-          if (!REDUCED) {
-            hintEl.classList.remove('is-anim-swap');
-            void hintEl.offsetWidth;
-            hintEl.classList.add('is-anim-swap');
-          }
+          animateSwap(hintEl);
         }
       });
     });
@@ -250,6 +226,7 @@
   const labResult = document.getElementById('labResult');
   if (labResult) {
     const state = { vibe: 'focus', temp: 'iced', boost: 'coffee' };
+    const labBody = labResult.querySelector('.lab-result__body');
 
     const MATCHES = {
       coldbrew: {
@@ -314,7 +291,6 @@
       return state.vibe === 'focus' ? MATCHES.coldbrew : MATCHES.vietnamese;
     }
 
-    const labBody = labResult.querySelector('.lab-result__body');
     function renderMatch() {
       const m = pickDrink();
       labResult.classList.add('is-updating');
@@ -339,7 +315,7 @@
           wa.href = `https://wa.me/918019047383?text=${encodeURIComponent(`Hi CEMNT! My Drink Lab match is "${m.name}" (${m.price}).`)}`;
         }
         labResult.classList.remove('is-updating');
-        if (labBody && !REDUCED) {
+        if (labBody) {
           labBody.classList.remove('is-anim-swap');
           void labBody.offsetWidth;
           labBody.classList.add('is-anim-swap');
@@ -360,9 +336,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. rAF-THROTTLED 2.5D TILT & GPU TRANSFORM SHEEN (Mouse only)
+     6. rAF-THROTTLED SOFT 2.5D TILT & GPU SHEEN (Desktop mouse only)
      ------------------------------------------------------------------------ */
-  if (FINE_POINTER && !REDUCED) {
+  if (FINE_POINTER) {
     document.querySelectorAll('[data-tilt]').forEach(card => {
       let glare = card.querySelector('.tilt-glare');
       if (!glare) {
@@ -374,7 +350,9 @@
       let rafId = null;
       let latestE = null;
 
-      card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
+      card.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') card.classList.add('is-tilting');
+      });
       card.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         latestE = e;
@@ -385,11 +363,11 @@
           const r = card.getBoundingClientRect();
           const px = (latestE.clientX - r.left) / r.width;
           const py = (latestE.clientY - r.top) / r.height;
-          const rotY = (px - 0.5) * 7.5;
-          const rotX = (0.5 - py) * 6;
-          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.01,1.01,1.01)`;
-          const gx = (px - 0.5) * 50;
-          const gy = (py - 0.5) * 50;
+          const rotY = (px - 0.5) * 6.5;
+          const rotX = (0.5 - py) * 5;
+          card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.01,1.01,1.01)`;
+          const gx = (px - 0.5) * 48;
+          const gy = (py - 0.5) * 48;
           glare.style.transform = `translate3d(${gx.toFixed(1)}%, ${gy.toFixed(1)}%, 0)`;
         });
       });
@@ -403,7 +381,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. EDITORIAL HOVER-REVEAL MENU LIST (menu.html)
+     7. EDITORIAL HOVER-REVEAL MENU LIST (menu.html — desktop hover + mobile tap)
      ------------------------------------------------------------------------ */
   const edList = document.getElementById('editorialList');
   if (edList && window.CEMNT_DATA) {
@@ -414,7 +392,7 @@
     const pNotes = document.getElementById('edPrevNotes');
 
     edList.innerHTML = items.map((it, idx) => `
-      <button type="button" class="editorial-row ${idx === 0 ? 'is-preview' : ''}" data-ed-idx="${idx}" data-cursor="VIEW">
+      <button type="button" class="editorial-row ${idx === 0 ? 'is-preview' : ''}" data-ed-idx="${idx}">
         <span class="editorial-row__idx">0${idx + 1}</span>
         <span>
           <span class="editorial-row__name">${it.name}</span>
@@ -441,6 +419,7 @@
         if (e.pointerType === 'mouse') preview(idx);
       });
       btn.addEventListener('click', () => {
+        preview(idx);
         const it = items[idx];
         const cardMatch = document.querySelector(`[data-item-id="${it.id}"]`);
         if (cardMatch) cardMatch.click();
@@ -448,68 +427,5 @@
     });
 
     preview(0);
-  }
-
-  /* ------------------------------------------------------------------------
-     8. GLOSSY CSS 3D FLIP IDENTITY CARD (about.html)
-     ------------------------------------------------------------------------ */
-  const idCard = document.getElementById('cemntIdCard');
-  if (idCard) {
-    idCard.addEventListener('click', () => idCard.classList.toggle('is-flipped'));
-    idCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        idCard.classList.toggle('is-flipped');
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     9. SLEEPING MAGNETIC CURSOR PILL (0% CPU when idle, mouse only)
-     ------------------------------------------------------------------------ */
-  if (FINE_POINTER && !REDUCED) {
-    const cursor = document.createElement('div');
-    cursor.className = 'cursor-pill';
-    document.body.appendChild(cursor);
-
-    let cx = -100, cy = -100, tx = -100, ty = -100;
-    let raf = null;
-
-    function tick() {
-      cx += (tx - cx) * 0.24;
-      cy += (ty - cy) * 0.24;
-      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        raf = null;
-      }
-    }
-
-    document.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') {
-        cursor.classList.remove('is-visible');
-        return;
-      }
-      tx = e.clientX;
-      ty = e.clientY;
-      cursor.classList.add('is-visible');
-      if (!raf) raf = requestAnimationFrame(tick);
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
-
-    document.addEventListener('pointerover', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const target = e.target.closest('[data-cursor], .bento-card, .reel-card, .menu-card');
-      if (target) {
-        const label = target.dataset.cursor || (target.classList.contains('reel-card') ? 'EXPAND' : 'EXPLORE');
-        cursor.textContent = label;
-        cursor.classList.add('is-expanded');
-      } else {
-        cursor.textContent = '';
-        cursor.classList.remove('is-expanded');
-      }
-    });
   }
 })();
